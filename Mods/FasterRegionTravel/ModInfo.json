@@ -3,8 +3,8 @@
   "name": "Faster Region Travel",
   "description": "English: Caravans cross the region map in 1% of the normal travel time, in every season.\n中文: 商队穿越区域地图只需正常行程时间的1%，四季皆然。\nFrançais: Les caravanes traversent la carte régionale en 1% du temps de trajet normal, en toute saison.\nEspañol: Las caravanas cruzan el mapa regional en el 1% del tiempo de viaje normal, en cualquier estación.\nDeutsch: Karawanen durchqueren die Regionskarte in 1% der normalen Reisezeit, in jeder Jahreszeit.\nРусский: Караваны пересекают карту региона за 1% обычного времени в пути, в любое время года.\n日本語: キャラバンが地域マップを通常の1%の移動時間で移動します（全季節）。\nPortuguês: As caravanas cruzam o mapa da região em 1% do tempo normal de viagem, em qualquer estação.\n한국어: 캐러밴이 계절에 관계없이 평소 이동 시간의 1%만에 지역 지도를 이동합니다.\nPolski: Karawany przemierzają mapę regionu w 1% zwykłego czasu podróży, w każdej porze roku.\nTürkçe: Kervanlar bölge haritasını her mevsimde normal yolculuk süresinin %1'inde geçer.\nItaliano: Le carovane attraversano la mappa della regione nell'1% del normale tempo di viaggio, in ogni stagione.\n\nSource, issues and suggestions: https://github.com/phrontisteries/GoingMedievalMods-phrontisteries",
   "author": "phrontisteries",
-  "modVersion": "1.1.2.20",
-  "gameVersion": "1.2.20",
+  "modVersion": "1.0.2.24",
+  "gameVersion": "1.2.24",
   "tags": [
     "General"
   ]
