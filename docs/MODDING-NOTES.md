@@ -1,6 +1,6 @@
 # Modding notes
 
-What we have learned about how Going Medieval loads JSON mods, and the problems these tools guard against. Last checked against game version 1.2.20.
+What we have learned about how Going Medieval loads JSON mods, and the problems these tools guard against. Last checked against game version 1.2.24.
 
 ## Where things are
 
@@ -16,11 +16,16 @@ A mod folder holds `ModInfo.json`, `Preview.png` (640×360 or 1280×720, under 1
 
 ## How the game merges mod files
 
-- Files with a `repository` array are merged **by `id`**.
-- **Existing id:** the fields you write replace vanilla's, and fields you leave out keep vanilla values. Partial entries are fine.
-- **New id:** the model is added as written, so it **must be complete**. When the game later adds a required field, every new model without it breaks (often a `NullReferenceException` on load). This is why new models should use `"#template"` (source recipes) or clone the vanilla model inside the `Build-` function (script recipes).
-- **Lists replace** the vanilla list. Add `#APPEND` or `#REMOVE` to the field name to add or remove items instead, for example `"unlocks#APPEND": [ { "unlockId": "cold_shelf" } ]`.
-- Files without a `repository` array (most of `Settings\`) replace the matching top-level fields.
+Read from the game's own merge code (`NSEipix.ObjectMapper.MultipleJsonPreprocessors` in `Assembly-CSharp.dll`, 1.2.24). The official guide says lists replace the vanilla list; for lists of objects that is not what the game does.
+
+- **Objects merge field by field**, at every depth: fields you write replace vanilla's, fields you leave out keep vanilla values. This holds for a repository entry and for any object inside it (a weapon mode, `appearance`...), so write only the fields you change.
+- **Lists of objects merge item by item.** Each item is matched to a vanilla item by its `id`, or, when it has no `id`, by the **value of its first field** (`"name": "spring"`, `"level": 1`, `"groupName": "weapon"`). A matched item merges field by field; an unmatched item is **added**. Vanilla items you leave out are **kept**, so leaving an item out does not remove it, and a changed first value adds a new item instead of changing the old one.
+- **Keep the matching field first.** An item written as `{ "caravanTravelDurationMultiplier": 0.01, "name": "spring" }` is matched on `0.01`.
+- **Duplicate first values match the first one only.** Archer presets have two item groups with `"groupName": "weapon"` (shields, then bows); anything written for the second lands on the first. Use `#REMOVE` / `#APPEND` for such lists.
+- **Lists of plain values** (strings, numbers) are replaced as a whole.
+- **`#REMOVE`** removes the vanilla items equal to the ones written, comparing every field. **`#APPEND`** adds items unless an identical one is already there. Both work at any depth, for example `"unlocks#APPEND": [ { "unlockId": "cold_shelf" } ]`. To replace an item that has no unique first value, remove the exact vanilla item and append the new one.
+- **New `id`:** the model is added as written, so it **must be complete**. When the game later adds a required field, every new model without it breaks (often a `NullReferenceException` on load). This is why new models should use `"#template"` (source recipes) or clone the vanilla model inside the `Build-` function (script recipes).
+- Files without a `repository` array (most of `Settings\`) follow the same rules from the top level down.
 
 ## Own build-menu group for a set of buildings
 The build menu groups buildings by `buildingSubCategoryUI`, a fixed list in the game's code (`NSMedieval.Types.BuildingSubCategoryUI`); a mod cannot add new values. The list has three spare values the game never uses: `NotInUse1`, `NotInUse2` and `NotInUse3`. Giving a mod's buildings one of these puts them in a group of their own (tested on 1.2.17: the Cold Floor got its own button under Base and saves with the floor already built loaded normally). The group is always listed last under Base, whichever spare value is used (NotInUse1 and NotInUse3 both tested): mod buildings load after the game's own, and the menu lists groups in load order.
@@ -29,6 +34,9 @@ The build menu groups buildings by `buildingSubCategoryUI`, a fixed list in the 
 
 ### Mods that change GOAP/Job.json stop the game loading (game bug, 1.2.17; still present in 1.2.20)
 Adding a mod's `Job.json` makes the game run `JobRepository.Deserialize()` again. That method rebuilds `jobsByType`, but adds to `jobsByPriority` (keyed by the job-priority profiles in `GOAP/JobPriority.json`, the first being `worker`) without clearing it, so the second run throws `ArgumentException: An item with the same key has already been added. Key: worker`. Enabled from the Mods menu, the change still applies; enabled at startup, the exception stops the mod loading sequence and the game hangs on the loading screen. Data mods cannot avoid it (the body/haul goals exist only in `Job.json`), so a mod that moves body hauling to Urgent Haul is not possible on 1.2.17. Reported to Foxy Voxel; until it is fixed, keep Job.json mods disabled. If the game is stuck: end it in Task Manager and set the mod's entry to `"enabled": false` under `globalSettings.modSaveSettings` in `%USERPROFILE%\AppData\LocalLow\Foxy Voxel\Going Medieval\global.config`.
+
+### Mods that left a list item out did not remove it (fixed in 1.2.24)
+Built on the guide's "lists replace" rule, three mods wrote whole lists, and the game merged them instead. Heavy Crossbow Sniper's archers lost their shields and kept the heavy crossbow (both weapon groups matched the shield group). Brokerastered kept the four preferences it meant to remove. Mushroom Cropfield's young mushrooms got a second yield range next to the vanilla one. Each now writes only its changes and uses `#REMOVE` for what has to go.
 
 ### ModInfo.json tags must be a flat list of known tags (mod missing from the menu)
 The game reads `ModInfo.json` into `NSMedieval.Modding.ModModel` with `string[] tags` mapped to the `ModTag` enum: `General`, `Localization`, `Scenario`, `Character`, `Map`. A nested list (`[["General","Combat"]]`, an old MakeMod bug) stops the mod loading and it disappears from the Mods menu; tags such as `Combat` or `Food` are not game tags. `Test-Mods.ps1` checks both; MakeMod drops unknown tags with a warning.
