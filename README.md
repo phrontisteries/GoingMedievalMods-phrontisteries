@@ -40,19 +40,19 @@ tools\
   art\                 Original art: 3D models, game-style icon renderer, previews, Unity mesh export (Python)
 unity\                In-world models for Foxy Voxel's Unity modding project, with build steps
 docs\MODDING-NOTES.md  How the game merges mod JSON, and the pitfalls these tools guard against
-docs\GRAPHICS.md      Icons, previews and other art: what the game supports and how ours are made
+docs\GRAPHICS.md      Icons, previews, and other art: what the game supports and how ours are made
 ```
 
 ## Requirements
 
-- Windows with Going Medieval installed (Steam, GOG or Epic)
+- Windows with Going Medieval installed (Steam, GOG, or Epic)
 - Windows PowerShell 5.1 (built into Windows 10/11) or [PowerShell 7+](https://learn.microsoft.com/powershell/scripting/install/installing-powershell-on-windows). Both produce identical files.
 - If scripts are blocked, allow them for your user once: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`
 
 ## Using it
 
 1. Fork or clone this repo.
-2. Edit `Settings.ps1`: set `$Global:Author` to your own handle, `$Global:StreamingAssets` to your install's `Going Medieval_Data\StreamingAssets` folder, and `$Global:RepoUrl` to your fork. That link is added to the end of every mod description so players can find the source and report issues; leave it empty for no link. Or set `GM_AUTHOR`, `GM_STREAMING_ASSETS` and `GM_REPO_URL` instead of editing.
+2. Edit `Settings.ps1`: set `$Global:Author` to your own handle, `$Global:StreamingAssets` to your install's `Going Medieval_Data\StreamingAssets` folder, and `$Global:RepoUrl` to your fork. That link is added to the end of every mod description so players can find the source and report issues; leave it empty for no link. Or set `GM_AUTHOR`, `GM_STREAMING_ASSETS`, and `GM_REPO_URL` instead of editing.
 3. Build:
    ```powershell
    .\MakeMod.ps1                  # pick from a menu (run it in a console window, not the ISE)
@@ -65,7 +65,7 @@ docs\GRAPHICS.md      Icons, previews and other art: what the game supports and 
    ```
 5. Copy the mod folder from `Mods\` to `Documents\Foxy Voxel\Going Medieval\Mods\`, test it in game (existing save and a new game), then upload from the game's Mods menu.
 
-Mod versions are `x.y.z.v`: the game version `x.y.z` the mod was built for, then `v`, the mod's release number, which never resets (e.g. `1.2.24.5`). `MakeMod.ps1` raises `v` by 1 when a build changes the mod (any `Data` file, `Preview.png` or the ModInfo text) or the game version changes; a rebuild that changes nothing keeps the version.
+Mod versions are `x.y.z.v`: the game version `x.y.z` the mod was built for, then `v`, the mod's release number, which never resets (e.g. `1.2.24.5`). `MakeMod.ps1` raises `v` by 1 when a build changes the mod (any `Data` file, `Preview.png`, or the ModInfo text) or the game version changes; a rebuild that changes nothing keeps the version.
 
 ### After a game update
 
@@ -100,7 +100,7 @@ Recipes start from the current vanilla data each time, so most game changes flow
 
 The built model is the current vanilla `fermenting_mash` with the fields you wrote replacing its own. Overrides of existing ids (and `#APPEND` / `#REMOVE` lists) are copied as written.
 
-**Script:** create `recipes\<ModName>.ps1` with a `Build-<ModName>_<File>` function per file. Each function receives the current vanilla file as `-RawJson` and returns the mod's version. Add `Set-<ModName>_ModInfo` to control the name, description and tags. In function names, leave out spaces (`Mushroom Cropfield` → `Build-MushroomCropfield_Research`). See `recipes\Cold.ps1` and the header of `MakeMod.ps1`.
+**Script:** create `recipes\<ModName>.ps1` with a `Build-<ModName>_<File>` function per file. Each function receives the current vanilla file as `-RawJson` and returns the mod's version. Add `Set-<ModName>_ModInfo` to control the name, description, and tags. In function names, leave out spaces (`Mushroom Cropfield` → `Build-MushroomCropfield_Research`). See `recipes\Cold.ps1` and the header of `MakeMod.ps1`.
 
 A mod can use both. A `Build-` function wins over a source file with the same name.
 
@@ -120,4 +120,4 @@ Merging a pull request into `main` publishes a release automatically (`.github/w
 
 ## License
 
-Everything in this repository is released under the [MIT License](LICENSE): the tooling, the recipes and the mods. The exceptions are images made from the game's own art, which stays Foxy Voxel's: the textures in `unity/Cold/Texture/` and the bundles built from them (recoloured game textures); the Cold build-menu icons in `recipes/Cold/Sprites/` (recoloured game icons) and the Cold preview (drawn with game textures); and the Mushroom Cropfield icon, preview and `tools/art/assets/mushrooms_cutout.png` (the game's mushrooms, cut from an in-game screenshot, on the game's stockpile icon). Every built mod folder carries a copy as `LICENSE.txt`. Going Medieval and its game data remain the property of Foxy Voxel / Mythwright; see their [modding policy](https://foxyvoxel.io/2025/03/13/modding-guide-policy/) before publishing.
+Everything in this repository is released under the [MIT License](LICENSE): the tooling, the recipes, and the mods. The exceptions are images made from the game's own art, which stays Foxy Voxel's: the textures in `unity/Cold/Texture/` and the bundles built from them (recoloured game textures); the Cold build-menu icons in `recipes/Cold/Sprites/` (recoloured game icons) and the Cold preview (drawn with game textures); and the Mushroom Cropfield icon, preview, and `tools/art/assets/mushrooms_cutout.png` (the game's mushrooms, cut from an in-game screenshot, on the game's stockpile icon). Every built mod folder carries a copy as `LICENSE.txt`. Going Medieval and its game data remain the property of Foxy Voxel / Mythwright; see their [modding policy](https://foxyvoxel.io/2025/03/13/modding-guide-policy/) before publishing.

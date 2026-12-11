@@ -17,7 +17,6 @@ import model3d, models
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-GAME_VERSION = "1.2.20"
 S = 8                      # supersampling factor for smooth edges
 OUT = 4                    # outline width (at 64px scale, before supersampling)
 
@@ -157,7 +156,7 @@ def preview(title, lines, art, top, bottom):
             y += 42
         y += 12
     sf = font(24, sans=True)
-    d.text((x, H - 96), f"for Going Medieval {GAME_VERSION}   ·   by phrontisteries", font=sf, fill=(222, 190, 120, 255))
+    d.text((x, H - 96), "by phrontisteries", font=sf, fill=(222, 190, 120, 255))
     return img.convert("RGB")
 
 
@@ -317,21 +316,21 @@ def hires(fn):
 PREVIEWS = {   # mod -> (title, lines, art, gradient top, gradient bottom)
     "Cold": ("Cold", ["Cold Shelf: actively cooled food storage, 10 piles.", "Cold Floors: every floor material, frost-patterned, in a dedicated build group.", "Lowest two temperature thresholds raised by 1°."],
              cold_preview_art, (36, 70, 104), (14, 26, 44)),
-    "Fish_Farming": ("Fish Farming", ["3×3 fish farm producing trout, pike and eel.", "Inputs: dung, vegetables or animal feed.", "Unlocked by the Barrel Making research."],
+    "Fish_Farming": ("Fish Farming", ["3×3 fish farm producing trout, pike, and eel.", "Feed: dung, vegetables, animal feed, raw meat, or rotten food.", "Unlocked by the Barrel Making research."],
                      lambda: render_art(models.fish_farm, "building", 400), (30, 82, 96), (12, 32, 40)),
     "Fermenting Apple Cider": ("Apple Cider", ["Fermentation station recipe: apple cider.", "Ferments from apples, the same way as mash."],
                                lambda: render_art(models.fermenting_apple_cider, "item", 400), (110, 52, 34), (40, 18, 12)),
-    "Better_Animals": ("Better Animals", ["All animals can be tamed, penned and trained, and can haul and fight.", "Higher hauling capacity; streamlined diets.", "Cats hunt vermin."],
+    "Better_Animals": ("Better Animals", ["All animals can be tamed, penned, and trained, and can haul and fight.", "Higher hauling capacity; streamlined diets.", "Cats hunt vermin."],
                        lambda: render_art(models.animal_pen, "building", 400), (78, 92, 46), (28, 34, 16)),
     "FasterRegionTravel": ("Faster Region Travel", ["Caravan travel on the region map is 100× faster."],
                            lambda: render_art(models.caravan_cart, "building", 400), (120, 88, 42), (44, 30, 14)),
-    "Fine_Clothing_Worker": ("Fine Clothing Worker", ["Superior and Flawless apparel improve work, movement, rest and combat."],
+    "Fine_Clothing_Worker": ("Fine Clothing Worker", ["Superior and Flawless apparel improve work, movement, rest, and combat."],
                              lambda: render_art(models.fine_tunic, "building", 400), (74, 46, 104), (26, 16, 40)),
     "More_Prisoners": ("More Prisoners", ["Higher raider surrender chance.", "Merchants stock more prisoners."],
                        lambda: render_art(models.surrender_flag, "building", 400), (70, 70, 76), (24, 24, 28)),
-    "Brokerastered": ("Brokerastered", ["Broker role: better trading, bargaining and negotiation.", "Faster, higher-yield mining; preferred work: trading, crafting, mining and art."],
+    "Brokerastered": ("Brokerastered", ["Broker role: better trading, bargaining, and negotiation.", "Faster, higher-yield mining; preferred work: trading, crafting, mining, and art."],
                       lambda: render_art(models.broker_scale, "building", 400), (96, 74, 30), (34, 24, 10)),
-    "More_Creation_Points": ("More Creation Points", ["Settler creation: up to 1000 points, 40 perks and 20 passions."],
+    "More_Creation_Points": ("More Creation Points", ["Settler creation: up to 1000 points, 40 perks, and 20 passions."],
                       lambda: render_art(models.creation_book, "building", 400), (70, 60, 96), (22, 18, 34)),
     "Mushroom Cropfield": ("Mushroom Cropfield", ["Mushrooms grow in cropfields (Agriculture\u00a0I) on any terrain, from 0 to 45\u00a0°C.", "No blight; 10× nutrition; spreads fast.", "Buy your first mushrooms from traders."],
                            mushroom_preview_art, (84, 50, 64), (30, 16, 24)),
