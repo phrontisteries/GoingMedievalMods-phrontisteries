@@ -31,12 +31,6 @@
         "pike_fish",
         "eel"
       ]
-    },
-    {
-      "id": "butchering_table",
-      "productions#APPEND": [
-        "phrontisteries_fish_feed"
-      ]
     }
   ]
 }

@@ -85,18 +85,18 @@
     "Italian": "I coloni con abiti superiori o impeccabili ottengono grandi bonus a umore, lavoro, movimento, sonno, combattimento, guarigione e tolleranza alla temperatura, e non prendono fuoco."
   },
   "Fish_Farming": {
-    "English": "A 3×3 Fish Farm (barrel research) breeds fish: 10 fish, 20 water and 10 feed (dung, vegetables, animal feed or fish feed) give 60 trout or 40 pike or eel in a day. The butcher table turns any carcass into 10 fish feed.",
-    "Chinese": "3×3的养鱼场（木桶研究解锁）：10条鱼、20桶水和10份饲料（粪便、蔬菜、动物饲料或鱼饲料）一天可产出60条鳟鱼，或40条梭鱼或鳗鱼。屠宰台可将任意尸体制成10份鱼饲料。",
-    "French": "Une pisciculture 3×3 (recherche des tonneaux) élève des poissons : 10 poissons, 20 seaux d'eau et 10 aliments (fumier, légumes, nourriture animale ou nourriture pour poissons) donnent 60 truites ou 40 brochets ou anguilles en un jour. L'établi de boucher transforme n'importe quel cadavre en 10 nourritures pour poissons.",
-    "Spanish": "Una piscifactoría de 3×3 (investigación de barriles) cría peces: 10 peces, 20 cubos de agua y 10 de alimento (estiércol, verduras, pienso o alimento para peces) dan 60 truchas o 40 lucios o anguilas en un día. La mesa de carnicero convierte cualquier cadáver en 10 de alimento para peces.",
-    "German": "Eine 3×3-Fischzucht (Fass-Forschung) züchtet Fische: 10 Fische, 20 Eimer Wasser und 10 Futter (Dung, Gemüse, Tierfutter oder Fischfutter) ergeben an einem Tag 60 Forellen oder 40 Hechte oder Aale. Der Schlachttisch macht aus jedem Kadaver 10 Fischfutter.",
-    "Russian": "Рыбная ферма 3×3 (исследование бочек) разводит рыбу: 10 рыб, 20 вёдер воды и 10 единиц корма (навоз, овощи, корм для животных или рыбий корм) дают за день 60 форелей или 40 щук или угрей. Разделочный стол превращает любую тушу в 10 единиц рыбьего корма.",
-    "Japanese": "3×3の養魚場（樽の研究で解放）で魚を養殖：魚10匹、水20杯、餌10個（糞・野菜・飼料・魚の餌）で1日にマス60匹、またはカワカマスかウナギ40匹。解体台ではどんな死体からも魚の餌10個を作れます。",
-    "Portugese": "Uma piscicultura 3×3 (pesquisa de barris) cria peixes: 10 peixes, 20 baldes de água e 10 de alimento (esterco, vegetais, ração animal ou ração de peixe) rendem 60 trutas ou 40 lúcios ou enguias em um dia. A mesa de açougueiro transforma qualquer carcaça em 10 de ração de peixe.",
-    "Korean": "3×3 양어장(통 연구로 해금)에서 물고기를 기릅니다: 물고기 10마리, 물 20통, 먹이 10개(거름, 채소, 동물 사료 또는 물고기 먹이)로 하루에 송어 60마리 또는 강꼬치고기나 장어 40마리를 얻습니다. 도축대에서는 어떤 시체든 물고기 먹이 10개로 만듭니다.",
-    "Polish": "Hodowla ryb 3×3 (badanie beczek) rozmnaża ryby: 10 ryb, 20 wiader wody i 10 paszy (nawóz, warzywa, karma dla zwierząt lub karma dla ryb) dają w jeden dzień 60 pstrągów albo 40 szczupaków lub węgorzy. Stół rzeźniczy zamienia dowolne ciało w 10 karmy dla ryb.",
-    "Turkish": "3×3 Balık Çiftliği (fıçı araştırması) balık üretir: 10 balık, 20 kova su ve 10 yem (gübre, sebze, hayvan yemi veya balık yemi) bir günde 60 alabalık ya da 40 turna veya yılan balığı verir. Kasap masası her cesedi 10 balık yemine dönüştürür.",
-    "Italian": "Un allevamento ittico 3×3 (ricerca dei barili) alleva pesci: 10 pesci, 20 secchi d'acqua e 10 di mangime (letame, verdure, mangime animale o mangime per pesci) danno in un giorno 60 trote o 40 lucci o anguille. Il tavolo del macellaio trasforma qualsiasi carcassa in 10 di mangime per pesci."
+    "English": "A 3×3 Fish Farm (barrel research) breeds fish: 10 fish, 20 water and 10 feed (dung, vegetables, animal feed or raw meat, human included) give 60 trout or 40 pike or eel in a day.",
+    "Chinese": "3×3的养鱼场（木桶研究解锁）：10条鱼、20桶水和10份饲料（粪便、蔬菜、动物饲料或生肉，包括人肉）一天可产出60条鳟鱼，或40条梭鱼或鳗鱼。",
+    "French": "Une pisciculture 3×3 (recherche des tonneaux) élève des poissons : 10 poissons, 20 seaux d'eau et 10 aliments (fumier, légumes, nourriture animale ou viande crue, humaine comprise) donnent 60 truites ou 40 brochets ou anguilles en un jour.",
+    "Spanish": "Una piscifactoría de 3×3 (investigación de barriles) cría peces: 10 peces, 20 cubos de agua y 10 de alimento (estiércol, verduras, pienso o carne cruda, incluida la humana) dan 60 truchas o 40 lucios o anguilas en un día.",
+    "German": "Eine 3×3-Fischzucht (Fass-Forschung) züchtet Fische: 10 Fische, 20 Eimer Wasser und 10 Futter (Dung, Gemüse, Tierfutter oder rohes Fleisch, auch Menschenfleisch) ergeben an einem Tag 60 Forellen oder 40 Hechte oder Aale.",
+    "Russian": "Рыбная ферма 3×3 (исследование бочек) разводит рыбу: 10 рыб, 20 вёдер воды и 10 единиц корма (навоз, овощи, корм для животных или сырое мясо, включая человеческое) дают за день 60 форелей или 40 щук или угрей.",
+    "Japanese": "3×3の養魚場（樽の研究で解放）で魚を養殖：魚10匹、水20杯、餌10個（糞・野菜・飼料・生肉。人肉も可）で1日にマス60匹、またはカワカマスかウナギ40匹。",
+    "Portugese": "Uma piscicultura 3×3 (pesquisa de barris) cria peixes: 10 peixes, 20 baldes de água e 10 de alimento (esterco, vegetais, ração animal ou carne crua, inclusive humana) rendem 60 trutas ou 40 lúcios ou enguias em um dia.",
+    "Korean": "3×3 양어장(통 연구로 해금)에서 물고기를 기릅니다: 물고기 10마리, 물 20통, 먹이 10개(거름, 채소, 동물 사료 또는 인육을 포함한 날고기)로 하루에 송어 60마리 또는 강꼬치고기나 장어 40마리를 얻습니다.",
+    "Polish": "Hodowla ryb 3×3 (badanie beczek) rozmnaża ryby: 10 ryb, 20 wiader wody i 10 paszy (nawóz, warzywa, karma dla zwierząt lub surowe mięso, także ludzkie) dają w jeden dzień 60 pstrągów albo 40 szczupaków lub węgorzy.",
+    "Turkish": "3×3 Balık Çiftliği (fıçı araştırması) balık üretir: 10 balık, 20 kova su ve 10 yem (gübre, sebze, hayvan yemi veya insan eti dahil çiğ et) bir günde 60 alabalık ya da 40 turna veya yılan balığı verir.",
+    "Italian": "Un allevamento ittico 3×3 (ricerca dei barili) alleva pesci: 10 pesci, 20 secchi d'acqua e 10 di mangime (letame, verdure, mangime animale o carne cruda, anche umana) danno in un giorno 60 trote o 40 lucci o anguille."
   },
   "More_Prisoners": {
     "English": "Raiders keep surrendering as your settlement grows, and merchants offer many more prisoners, more often.",

@@ -9,6 +9,14 @@
       "category": -1879048184
     },
     {
+      "id": "meat",
+      "category": -2147479336
+    },
+    {
+      "id": "meat_human",
+      "category": -2147479336
+    },
+    {
       "id": "cabbage",
       "category": -2147479383
     },
@@ -27,101 +35,6 @@
     {
       "id": "mushroom",
       "category": -2147479415
-    },
-    {
-      "id": "phrontisteries_fish_feed",
-      "iconPath": "animal_feed",
-      "locKeys": [
-        {
-          "languageName": "English",
-          "name": "Fish feed",
-          "info": "Ground carcass, fed to farmed fish."
-        }
-      ],
-      "prefabPileID": "base_resource_pile",
-      "variationLists": [
-        {
-          "name": "CountVariations",
-          "variations": [
-            {
-              "name": "stackSize01",
-              "slots": [
-                {
-                  "id": "1",
-                  "slot": "baseMesh",
-                  "slotType": "Mesh",
-                  "value": "animal_feed_pile"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "name": "MaterialParameters",
-          "variations": [
-            {
-              "name": "defaultMaterialParameters",
-              "slots": [
-                {
-                  "id": "1",
-                  "slot": "albedo",
-                  "slotType": "Texture",
-                  "value": "animal_feed"
-                },
-                {
-                  "id": "2",
-                  "slot": "reflection",
-                  "slotType": "Texture",
-                  "value": ""
-                },
-                {
-                  "id": "3",
-                  "slot": "reflection",
-                  "slotType": "ShaderParam",
-                  "shaderParam": {
-                    "variableName": "_BaseColorMultiply",
-                    "colorValue": "#FFFFFF"
-                  }
-                },
-                {
-                  "id": "4",
-                  "slot": "reflection",
-                  "slotType": "ShaderParam",
-                  "shaderParam": {
-                    "variableName": "_Metallic",
-                    "floatValue": "1"
-                  }
-                },
-                {
-                  "id": "5",
-                  "slot": "reflection",
-                  "slotType": "ShaderParam",
-                  "shaderParam": {
-                    "variableName": "_Smoothness",
-                    "floatValue": "1"
-                  }
-                }
-              ]
-            }
-          ]
-        }
-      ],
-      "weight": 1,
-      "stackingLimit": 50,
-      "haulPriority": 20,
-      "hitpoints": 50,
-      "beautyInput": -4,
-      "flammability": 0.6,
-      "decomposeModifiersId": "dry_food_decay",
-      "wealthPoints": 1.3,
-      "marketCap": 100,
-      "inflationCurve": "default",
-      "category": -2147483648,
-      "sortingGroup": "Fodder",
-      "almanacTags": [
-        "almanac_group_name_Food"
-      ],
-      "razzleDazzle": -150
     }
   ]
 }
