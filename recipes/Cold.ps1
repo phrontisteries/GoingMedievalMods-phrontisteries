@@ -11,7 +11,7 @@ Cold Floor: Clay (end of selection list)
 Temperature Modification: threshold from 0 to 1 and 1 to 2.
 "@
         # author      = "phrontisteries"
-        # modVersion  = "0.99.99.99"
+        # modVersion  = "1.2.24.99"
         # gameVersion = "0.28.39"
         tags        = @("General")
     }

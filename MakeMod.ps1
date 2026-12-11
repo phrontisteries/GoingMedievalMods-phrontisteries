@@ -16,8 +16,9 @@
        Output goes to .\Mods\<ModName>\ (ModInfo.json, Preview.png, Data\Models\*.json).
     4. Check the result against the game:  .\tools\Test-Mods.ps1
 
-    Versioning attempts to match the game: v = your version, x.y.z = game version, creates mod version: x.v.y.z
-    (auto-increments v on the same game version, resets v to 0 when the game version changes).
+    Versioning: modVersion = <game version x.y.z>.<v>, e.g. 1.2.24.5. v counts the mod's releases and never resets:
+    it goes up by 1 when a build changes the mod (any Data file, Preview.png or ModInfo text) or the game version.
+    Rebuilding with no change keeps the version. A recipe can still pin modVersion in Set-<ModName>_ModInfo.
 
     RECIPE SCRIPT  (.\recipes\<ModName>.ps1)
     In function names, <ModName> is the folder name with spaces and other symbols removed
@@ -29,7 +30,7 @@ function Set-BetterEnemySurrender_ModInfo { # Process will use first available: 
         # name        = "Better Enemy Surrender" # Names will be created from the ModName spaced on Capital Letters (if this is blank or the mod does not already exist)
         description = "Tweaks surrender logic for more realistic behavior."
         # author      = "phrontisteries"
-        # modVersion  = "0.3.28.38"
+        # modVersion  = "0.28.38.3"
         # gameVersion = "0.28.38"
         tags        = @("General", "AI", "Combat")
     }
@@ -156,30 +157,47 @@ function Get-ModFunctionName { # "Mushroom Cropfield" -> "MushroomCropfield" (fu
     return ($ModName -replace '[^A-Za-z0-9_]', '')
 }
 function Get-NextModVersion {
-    param( [Parameter()][string]$ExistingModVersion ) # x.v.y.z or $null
-
-    # Parse game version: x.y.z
-    $gParts = ($Global:GameVersion).Split('.')
-    if ($gParts.Count -ne 3) { throw "GameVersion '$($Global:GameVersion)' must be in format x.y.z" }
-    $gMajor = [int]$gParts[0]
-    $gMinor = [int]$gParts[1]
-    $gPatch = [int]$gParts[2]
-    if (-not $ExistingModVersion) { $v = 1; return "$($gMajor).$($v).$($gMinor).$($gPatch)" } # First time: v = 1 → x.1.y.z
-    $mParts = $ExistingModVersion.Split('.') # Existing: x.v.y.z
-    if ($mParts.Count -ne 4 -or ($mParts | Where-Object { $_ -notmatch '^\d+$' })) { # older scheme (e.g. "0.2"): start fresh
-        Write-Host "(old version '$ExistingModVersion' -> new scheme) " -NoNewline -ForegroundColor DarkYellow
-        return "$($gMajor).0.$($gMinor).$($gPatch)"
+    param(
+        [Parameter()][string]$ExistingModVersion,   # x.y.z.v (or the old x.v.y.z), or $null for a new mod
+        [Parameter()][string]$ExistingGameVersion,
+        [Parameter()][bool]$ContentChanged
+    )
+    $game = [string]$Global:GameVersion
+    if ($game -notmatch '^\d+\.\d+\.\d+$') { throw "GameVersion '$game' must be in format x.y.z" }
+    if (-not $ExistingModVersion) { return "$game.1" }   # first release
+    $v = $null
+    if ($ExistingModVersion -match '^(\d+\.\d+\.\d+)\.(\d+)$' -and $Matches[1] -eq $ExistingGameVersion) {
+        $v = [int]$Matches[2]                                           # x.y.z.v
+    } elseif ($ExistingModVersion -match '^(\d+)\.(\d+)\.(\d+)\.(\d+)$' -and "$($Matches[1]).$($Matches[3]).$($Matches[4])" -eq $ExistingGameVersion) {
+        $v = [int]$Matches[2]                                           # old x.v.y.z
+        Write-Host "(old version '$ExistingModVersion' read as release $v) " -NoNewline -ForegroundColor DarkYellow
     }
-    $mMajor = [int]$mParts[0]
-    $mV     = [int]$mParts[1]
-    $mMinor = [int]$mParts[2]
-    $mPatch = [int]$mParts[3]
-    $existingGameVersion = "$($mMajor).$($mMinor).$($mPatch)"
-    if ($existingGameVersion -eq $Global:GameVersion) { # Same game version → bump v
-        $mV++; return "$($mMajor).$($mV).$($mMinor).$($mPatch)"
-    } else { # Game version changed → reset v to 0, adopt new game version
-        $v = 0; return "$($gMajor).$($v).$($gMinor).$($gPatch)"
+    if ($null -eq $v) {
+        Write-Warning "modVersion '$ExistingModVersion' does not match gameVersion '$ExistingGameVersion'; starting at $game.1 (set the right release number in ModInfo.json)"
+        return "$game.1"
     }
+    if ($ContentChanged -or $ExistingGameVersion -ne $game) { $v++ }
+    return "$game.$v"
+}
+function Get-ModContentHash { # What a release contains: every file under Data, Preview.png and ModInfo.json without its version fields
+    param(
+        [Parameter(Mandatory=$true)][string]$ModRoot,
+        [Parameter()][object]$ModInfo
+    )
+    $parts = New-Object System.Collections.Generic.List[string]
+    $data = Join-Path $ModRoot "Data"
+    if (Test-Path $data) {
+        foreach ($f in @(Get-ChildItem -Path $data -Recurse -File | Sort-Object FullName)) {
+            $parts.Add($f.FullName.Substring($ModRoot.Length).Replace('\', '/') + "=" + (Get-FileHash -Algorithm SHA256 -Path $f.FullName).Hash)
+        }
+    }
+    $preview = Join-Path $ModRoot "Preview.png"
+    if (Test-Path $preview) { $parts.Add("Preview.png=" + (Get-FileHash -Algorithm SHA256 -Path $preview).Hash) }
+    if ($ModInfo) {
+        $info = $ModInfo | Select-Object -Property * -ExcludeProperty modVersion, gameVersion
+        $parts.Add("ModInfo=" + (ConvertTo-Json -InputObject $info -Depth 10 -Compress))
+    }
+    return ($parts -join "`n")
 }
 function Invoke-SpacesBeforeCaptialLetters {
     param( [Parameter(Mandatory=$true)][string]$inputString )
@@ -193,7 +211,8 @@ function New-ModInfoObject {
     param(
         [Parameter(Mandatory=$true)][string]$ModName,
         [Parameter()][object]$ExistingModInfo,
-        [Parameter()][hashtable]$Overrides
+        [Parameter()][hashtable]$Overrides,
+        [Parameter()][bool]$ContentChanged
     )
     function Use-ExistingOrDefault {
         param(
@@ -235,14 +254,15 @@ function New-ModInfoObject {
     $dropped = @($requested | Where-Object { $validTags -notcontains $_ })
     if ($dropped) { Write-Warning "Dropped tag(s) the game does not know: $($dropped -join ', ') (valid: $($validTags -join ', '))" }
     if ($finalTags.Count -eq 0) { $finalTags = [string[]]@("General") }
-    $existingModVersion = $null
+    $existingModVersion = $null; $existingGameVersion = $null
     if ($ExistingModInfo -and $ExistingModInfo.modVersion) {
         $existingModVersion = [string]$ExistingModInfo.modVersion
+        $existingGameVersion = [string]$ExistingModInfo.gameVersion
     }
     $finalModVersion = if ($Overrides -and $Overrides.ContainsKey("modVersion")) {
         $Overrides["modVersion"]
     } else {
-        Get-NextModVersion -ExistingModVersion $existingModVersion
+        Get-NextModVersion -ExistingModVersion $existingModVersion -ExistingGameVersion $existingGameVersion -ContentChanged $ContentChanged
     }
     # gameVersion always follows the installed game (the files were just rebuilt from it) unless a recipe pins it.
     $finalGameVersion = if ($Overrides -and $Overrides.ContainsKey("gameVersion")) { $Overrides["gameVersion"] } else { $Global:GameVersion }
@@ -395,6 +415,10 @@ function New-Mod {
     }
 
     $modRoot = Join-Path $Global:ModsRoot $ModName
+    $modInfoPath = Join-Path $modRoot "ModInfo.json"
+    $existing = $null
+    if (Test-Path $modInfoPath) { $existing = Read-JsonFile $modInfoPath }
+    $contentBefore = Get-ModContentHash -ModRoot $modRoot -ModInfo $existing   # the mod as it was, to tell whether this build changes it
     $modData = Join-Path $modRoot "Data\Models"
     $null = New-Item -ItemType Directory -Force -Path $modData
 
@@ -428,25 +452,6 @@ function New-Mod {
         Write-Host "Complete." -ForegroundColor Green
     }
 
-    # Update ModInfo.json
-    $modInfoPath = Join-Path $modRoot "ModInfo.json"
-    $existing = $null
-    if (Test-Path $modInfoPath) { $existing = Read-JsonFile $modInfoPath }
-    $overrideFunc = "Set-$($fn)_ModInfo"
-    $overrides = @{}
-    $ifOverride = ""
-    if (Get-Command $overrideFunc -ErrorAction SilentlyContinue) {
-        $overrides = & $overrideFunc
-        $ifOverride = " (with '$overrideFunc')"
-    }
-    $modInfo = New-ModInfoObject -ModName $ModName -ExistingModInfo $existing -Overrides $overrides
-    Write-JsonFile -InputObject $modInfo -Path $modInfoPath
-
-    if ($existing){
-        Write-Host "Updated 'ModInfo.json'$ifOverride" -ForegroundColor Green
-    }else{
-        Write-Host "Created 'ModInfo.json'$ifOverride" -NoNewline -ForegroundColor Green
-    }
     # License travels with the mod (Workshop uploads contain only the mod folder)
     $license = Join-Path $PSScriptRoot "LICENSE"
     if (Test-Path $license) { Copy-Item -Path $license -Destination (Join-Path $modRoot "LICENSE.txt") -Force }
@@ -480,6 +485,25 @@ function New-Mod {
         if (-not (Test-Path $genericPreview)) { throw "Generic preview image not found at '$genericPreview'." }
         Copy-Item -Path $genericPreview -Destination $modPreview -Force
         Write-Host " - Added default 'Preview.png'" -ForegroundColor Green
+    }
+
+    # Update ModInfo.json (last, once every file is in place, so the version reflects whether the mod changed)
+    $overrideFunc = "Set-$($fn)_ModInfo"
+    $overrides = @{}
+    $ifOverride = ""
+    if (Get-Command $overrideFunc -ErrorAction SilentlyContinue) {
+        $overrides = & $overrideFunc
+        $ifOverride = " (with '$overrideFunc')"
+    }
+    $probe = New-ModInfoObject -ModName $ModName -ExistingModInfo $existing -Overrides $overrides
+    $changed = ($contentBefore -ne (Get-ModContentHash -ModRoot $modRoot -ModInfo $probe))
+    $modInfo = New-ModInfoObject -ModName $ModName -ExistingModInfo $existing -Overrides $overrides -ContentChanged $changed
+    Write-JsonFile -InputObject $modInfo -Path $modInfoPath
+    if ($existing){
+        $what = if ($changed) { "changed" } elseif ($existing.gameVersion -ne $modInfo.gameVersion) { "new game version" } else { "no change, version kept" }
+        Write-Host "Updated 'ModInfo.json'$ifOverride ($what)" -ForegroundColor Green
+    }else{
+        Write-Host "Created 'ModInfo.json'$ifOverride" -ForegroundColor Green
     }
 
     if ($existing){

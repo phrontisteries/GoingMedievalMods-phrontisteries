@@ -9,7 +9,7 @@ function Set-FasterRegionTravel_ModInfo {
 Speed of travel "caravans" in the region, multiplier: $caravanTravelDurationMultiplier
 "@
         # author      = "phrontisteries"
-        # modVersion  = "0.99.99.99"
+        # modVersion  = "1.2.24.99"
         # gameVersion = "1.0.46"
         tags        = @("General")
     }

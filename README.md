@@ -65,7 +65,7 @@ docs\GRAPHICS.md      Icons, previews and other art: what the game supports and 
    ```
 5. Copy the mod folder from `Mods\` to `Documents\Foxy Voxel\Going Medieval\Mods\`, test it in game (existing save and a new game), then upload from the game's Mods menu.
 
-Mod versions follow `x.v.y.z`: game version `x.y.z` with your revision `v` in the second place. `MakeMod.ps1` bumps `v` on each build and resets it to 0 when the game version changes.
+Mod versions are `x.y.z.v`: the game version `x.y.z` the mod was built for, then `v`, the mod's release number, which never resets (e.g. `1.2.24.5`). `MakeMod.ps1` raises `v` by 1 when a build changes the mod (any `Data` file, `Preview.png` or the ModInfo text) or the game version changes; a rebuild that changes nothing keeps the version.
 
 ### After a game update
 

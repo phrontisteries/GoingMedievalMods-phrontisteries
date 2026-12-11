@@ -35,7 +35,7 @@ Cat pest control: rat, polecat, water_vole ONLY.
 Workers: can now haul $($script:humanCarry) (new people; not enemies).
 "@
         # author      = "phrontisteries"
-        # modVersion  = "0.99.99.99"
+        # modVersion  = "1.2.24.99"
         # gameVersion = "0.28.38"
         tags        = @("General")
     }
