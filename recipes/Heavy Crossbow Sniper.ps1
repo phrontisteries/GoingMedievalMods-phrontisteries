@@ -43,16 +43,12 @@ function Build-HeavyCrossbowSniper_Equipment {
     param( [Parameter(Mandatory)]$RawJson )
     $vanilla = $RawJson.repository | Where-Object { $_.id -eq $Sniper.WeaponId }
     if (-not $vanilla) { throw "'$($Sniper.WeaponId)' not found in Equipment.json" }
-    # Weapon modes are objects: a partial object would REPLACE the game's one and drop required fields
-    # (projectile, wound effects...), so start from the game's full modes and change only our fields.
-    $primary = New-DeepCopy $vanilla.primaryWeaponMode
-    foreach ($k in $Sniper.Primary.Keys) { $primary | Add-Member -NotePropertyName $k -NotePropertyValue $Sniper.Primary[$k] -Force }
-    $secondary = New-DeepCopy $vanilla.secondaryWeaponMode
-    foreach ($k in $Sniper.Secondary.Keys) { $secondary | Add-Member -NotePropertyName $k -NotePropertyValue $Sniper.Secondary[$k] -Force }
+    # Only the fields set above. The game merges nested objects field by field, so the weapon modes keep
+    # every other vanilla field (projectile, wound effects, sounds...).
     return @{ repository = @([ordered]@{
         id                  = $Sniper.WeaponId
-        primaryWeaponMode   = $primary
-        secondaryWeaponMode = $secondary
+        primaryWeaponMode   = [pscustomobject]$Sniper.Primary
+        secondaryWeaponMode = [pscustomobject]$Sniper.Secondary
         meleeCover          = $Sniper.MeleeCover
         rangedCover         = $Sniper.RangedCover
     }) }
@@ -60,21 +56,26 @@ function Build-HeavyCrossbowSniper_Equipment {
 
 function Build-HeavyCrossbowSniper_NPCPresets {
     param( [Parameter(Mandatory)]$RawJson )
-    # Only the presets that carry the weapon, with it removed from their equipment lists (any quality/material,
-    # e.g. "sturdy_wood_heavy_crossbow"). itemGroups is a list, so the whole current list is written back.
+    # Each preset whose item groups offer the weapon (any quality/material, e.g. "sturdy_wood_heavy_crossbow").
+    # Item groups have no id, so the game matches them by their first field, "groupName", and archers have two
+    # groups named "weapon" (shields, then bows): a merged group would always land on the shields. Instead the
+    # exact vanilla group is removed (#REMOVE compares whole items) and added back without the weapon (#APPEND).
     $suffix = "_$($Sniper.WeaponId)"
     $out = @()
     foreach ($preset in $RawJson.repository) {
-        $groups = New-DeepCopy $preset.itemGroups
-        $changed = $false
-        foreach ($g in @($groups)) {
+        $remove = @(); $append = @()
+        foreach ($g in @($preset.itemGroups)) {
             if (-not ($g.PSObject.Properties.Name -contains 'equipment')) { continue }
             $keep = @($g.equipment | Where-Object { -not ([string]$_).EndsWith($suffix) })
             if ($keep.Count -eq @($g.equipment).Count) { continue }
             if ($keep.Count -eq 0) { throw "Preset '$($preset.id)' group '$($g.groupName)' would be left with no equipment" }
-            $g.equipment = $keep; $changed = $true
+            $new = New-DeepCopy $g
+            $new.equipment = $keep
+            $remove += $g; $append += $new
         }
-        if ($changed) { $out += [ordered]@{ id = $preset.id; itemGroups = @($groups) } }
+        if ($remove.Count -gt 0) {
+            $out += [ordered]@{ id = $preset.id; 'itemGroups#REMOVE' = @($remove); 'itemGroups#APPEND' = @($append) }
+        }
     }
     Write-Host "($($out.Count) presets) " -NoNewline
     return @{ repository = $out }

@@ -3,17 +3,6 @@
     {
       "id": "heavy_crossbow",
       "primaryWeaponMode": {
-        "weaponType": "TwoHandCrossbow",
-        "projectilePrefabAddress": "BoltProjectile",
-        "projectileArcHeight": 0.3,
-        "hitEffectorGroupIDs": [
-          "WoundsPiercing"
-        ],
-        "criticalHitEffectorGroupIDs": [
-          "WoundsPiercingHead"
-        ],
-        "hpLossFlammableProjectileModifier": 3,
-        "weaponSound": "ShootCrossbow",
         "damage": 360,
         "ignoresArmor": 1,
         "armorDamage": 0,
@@ -27,17 +16,6 @@
         "loseHpOnMiss": false
       },
       "secondaryWeaponMode": {
-        "weaponType": "TwoHandBowMelee",
-        "precision": 1,
-        "precisionFalloff": 0,
-        "range": 0,
-        "hitEffectorGroupIDs": [
-          "WoundsBlunt"
-        ],
-        "criticalHitEffectorGroupIDs": [
-          "WoundsBluntHead"
-        ],
-        "weaponSound": "StaffSlash",
         "damage": 80,
         "ignoresArmor": 1,
         "armorDamage": 0,

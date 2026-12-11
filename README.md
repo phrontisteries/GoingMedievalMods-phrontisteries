@@ -2,7 +2,7 @@
 
 [Going Medieval](https://store.steampowered.com/app/1029780/Going_Medieval/) mods by **phrontisteries**, and the PowerShell tooling that builds them from the game's own data, so they can be rebuilt after every game update.
 
-Built for game version **1.2.20**.
+Built for game version **1.2.24**.
 
 ## The mods
 
@@ -65,7 +65,7 @@ docs\GRAPHICS.md      Icons, previews and other art: what the game supports and 
    ```
 5. Copy the mod folder from `Mods\` to `Documents\Foxy Voxel\Going Medieval\Mods\`, test it in game (existing save and a new game), then upload from the game's Mods menu.
 
-Mod versions follow `x.v.y.z`: game version `x.y.z` with your revision `v` in the second place. `MakeMod.ps1` bumps `v` on each build and resets it to 0 when the game version changes.
+Mod versions are `x.y.z.v`: the game version `x.y.z` the mod was built for, then `v`, the mod's release number, which never resets (e.g. `1.2.24.5`). `MakeMod.ps1` raises `v` by 1 when a build changes the mod (any `Data` file, `Preview.png` or the ModInfo text) or the game version changes; a rebuild that changes nothing keeps the version.
 
 ### After a game update
 
@@ -113,7 +113,7 @@ Script files are saved as UTF-8 **with** a BOM so Windows PowerShell 5.1 reads t
 ## Releasing
 
 Merging a pull request into `main` publishes a release automatically (`.github/workflows/release.yml`):
-- **Tag:** `v` plus the game version from "Built for game version" above, e.g. `v1.2.20`.
+- **Tag:** `v` plus the game version from "Built for game version" above, e.g. `v1.2.24`.
 - **Notes:** taken from `docs/releases/<version>.md`, or from the pull request's description if that file doesn't exist.
 - **Download:** `GoingMedievalMods-<version>.zip`, holding every mod folder.
 - **Repeat merges:** if that version already has a release, nothing is published, so later merges for the same game version leave it unchanged.

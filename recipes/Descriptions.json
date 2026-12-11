@@ -43,18 +43,18 @@
     "Italian": "Aggiunge uno scaffale freddo (10 pile) e un pavimento freddo per ogni materiale da pavimento, in un proprio gruppo di costruzione; raffreddano l'area intorno per mantenere il cibo fresco. Le due soglie di temperatura più basse salgono di 1°."
   },
   "FasterRegionTravel": {
-    "English": "Caravans cross the region map 100× faster, in every season.",
-    "Chinese": "商队在区域地图上的行进速度提升100倍，四季皆然。",
-    "French": "Les caravanes traversent la carte régionale 100× plus vite, en toute saison.",
-    "Spanish": "Las caravanas cruzan el mapa regional 100× más rápido, en cualquier estación.",
-    "German": "Karawanen durchqueren die Regionskarte 100× schneller, in jeder Jahreszeit.",
-    "Russian": "Караваны пересекают карту региона в 100 раз быстрее в любое время года.",
-    "Japanese": "キャラバンが地域マップを100倍の速さで移動します（全季節）。",
-    "Portugese": "As caravanas cruzam o mapa da região 100× mais rápido, em qualquer estação.",
-    "Korean": "캐러밴이 계절에 관계없이 지역 지도를 100배 빠르게 이동합니다.",
-    "Polish": "Karawany przemierzają mapę regionu 100× szybciej, w każdej porze roku.",
-    "Turkish": "Kervanlar bölge haritasını her mevsimde 100 kat daha hızlı geçer.",
-    "Italian": "Le carovane attraversano la mappa della regione 100× più velocemente, in ogni stagione."
+    "English": "Caravans cross the region map in 1% of the normal travel time, in every season.",
+    "Chinese": "商队穿越区域地图只需正常行程时间的1%，四季皆然。",
+    "French": "Les caravanes traversent la carte régionale en 1% du temps de trajet normal, en toute saison.",
+    "Spanish": "Las caravanas cruzan el mapa regional en el 1% del tiempo de viaje normal, en cualquier estación.",
+    "German": "Karawanen durchqueren die Regionskarte in 1% der normalen Reisezeit, in jeder Jahreszeit.",
+    "Russian": "Караваны пересекают карту региона за 1% обычного времени в пути, в любое время года.",
+    "Japanese": "キャラバンが地域マップを通常の1%の移動時間で移動します（全季節）。",
+    "Portugese": "As caravanas cruzam o mapa da região em 1% do tempo normal de viagem, em qualquer estação.",
+    "Korean": "캐러밴이 계절에 관계없이 평소 이동 시간의 1%만에 지역 지도를 이동합니다.",
+    "Polish": "Karawany przemierzają mapę regionu w 1% zwykłego czasu podróży, w każdej porze roku.",
+    "Turkish": "Kervanlar bölge haritasını her mevsimde normal yolculuk süresinin %1'inde geçer.",
+    "Italian": "Le carovane attraversano la mappa della regione nell'1% del normale tempo di viaggio, in ogni stagione."
   },
   "Fermenting Apple Cider": {
     "English": "The fermentation station turns 20 apples into 10 Fermenting Apple Cider, which ferments into apple cider.",
@@ -85,18 +85,18 @@
     "Italian": "I coloni con abiti superiori o impeccabili ottengono grandi bonus a umore, lavoro, movimento, sonno, combattimento, guarigione e tolleranza alla temperatura, e non prendono fuoco."
   },
   "Fish_Farming": {
-    "English": "A 3×3 Fish Farm (barrel research) breeds trout, pike or eel from 4 fish and 20 water plus dung, vegetables, animal feed or a human carcass.",
-    "Chinese": "3×3的养鱼场（木桶研究解锁）可用4条鱼和20桶水，加上粪便、蔬菜、动物饲料或人类尸体，繁殖鳟鱼、梭鱼或鳗鱼。",
-    "French": "Une pisciculture 3×3 (recherche des tonneaux) élève truites, brochets ou anguilles à partir de 4 poissons et 20 seaux d'eau, plus fumier, légumes, nourriture animale ou un cadavre humain.",
-    "Spanish": "Una piscifactoría de 3×3 (investigación de barriles) cría truchas, lucios o anguilas con 4 peces y 20 cubos de agua, más estiércol, verduras, pienso o un cadáver humano.",
-    "German": "Eine 3×3-Fischzucht (Fass-Forschung) züchtet Forellen, Hechte oder Aale aus 4 Fischen und 20 Eimern Wasser plus Dung, Gemüse, Tierfutter oder einer menschlichen Leiche.",
-    "Russian": "Рыбная ферма 3×3 (исследование бочек) разводит форель, щуку или угря из 4 рыб и 20 вёдер воды плюс навоз, овощи, корм или человеческий труп.",
-    "Japanese": "3×3の養魚場（樽の研究で解放）で、魚4匹と水20杯に糞・野菜・飼料・人間の死体のいずれかを加えて、マス・カワカマス・ウナギを養殖します。",
-    "Portugese": "Uma piscicultura 3×3 (pesquisa de barris) cria trutas, lúcios ou enguias com 4 peixes e 20 baldes de água, mais esterco, vegetais, ração animal ou um cadáver humano.",
-    "Korean": "3×3 양어장(통 연구로 해금)에서 물고기 4마리와 물 20통에 거름, 채소, 동물 사료 또는 인간 시체를 더해 송어, 강꼬치고기, 장어를 기릅니다.",
-    "Polish": "Hodowla ryb 3×3 (badanie beczek) rozmnaża pstrągi, szczupaki lub węgorze z 4 ryb i 20 wiader wody oraz nawozu, warzyw, karmy lub ludzkiego ciała.",
-    "Turkish": "3×3 Balık Çiftliği (fıçı araştırması), 4 balık ve 20 kova suya gübre, sebze, hayvan yemi veya bir insan cesedi ekleyerek alabalık, turna veya yılan balığı üretir.",
-    "Italian": "Un allevamento ittico 3×3 (ricerca dei barili) alleva trote, lucci o anguille da 4 pesci e 20 secchi d'acqua più letame, verdure, mangime o un cadavere umano."
+    "English": "A 3×3 Fish Farm (barrel research) breeds fish: 10 fish, 20 water and 10 feed (dung, vegetables, animal feed, raw meat, human included, or rotten food) give 60 trout or 40 pike or eel in a day.",
+    "Chinese": "3×3的养鱼场（木桶研究解锁）：10条鱼、20桶水和10份饲料（粪便、蔬菜、动物饲料、生肉（包括人肉）或腐烂食物）一天可产出60条鳟鱼，或40条梭鱼或鳗鱼。",
+    "French": "Une pisciculture 3×3 (recherche des tonneaux) élève des poissons : 10 poissons, 20 seaux d'eau et 10 aliments (fumier, légumes, nourriture animale, viande crue, humaine comprise, ou nourriture pourrie) donnent 60 truites ou 40 brochets ou anguilles en un jour.",
+    "Spanish": "Una piscifactoría de 3×3 (investigación de barriles) cría peces: 10 peces, 20 cubos de agua y 10 de alimento (estiércol, verduras, pienso, carne cruda, incluida la humana, o comida podrida) dan 60 truchas o 40 lucios o anguilas en un día.",
+    "German": "Eine 3×3-Fischzucht (Fass-Forschung) züchtet Fische: 10 Fische, 20 Eimer Wasser und 10 Futter (Dung, Gemüse, Tierfutter, rohes Fleisch, auch Menschenfleisch, oder verdorbenes Essen) ergeben an einem Tag 60 Forellen oder 40 Hechte oder Aale.",
+    "Russian": "Рыбная ферма 3×3 (исследование бочек) разводит рыбу: 10 рыб, 20 вёдер воды и 10 единиц корма (навоз, овощи, корм для животных, сырое мясо, включая человеческое, или гнилая еда) дают за день 60 форелей или 40 щук или угрей.",
+    "Japanese": "3×3の養魚場（樽の研究で解放）で魚を養殖：魚10匹、水20杯、餌10個（糞・野菜・飼料・生肉〈人肉も可〉・腐った食べ物）で1日にマス60匹、またはカワカマスかウナギ40匹。",
+    "Portugese": "Uma piscicultura 3×3 (pesquisa de barris) cria peixes: 10 peixes, 20 baldes de água e 10 de alimento (esterco, vegetais, ração animal, carne crua, inclusive humana, ou comida podre) rendem 60 trutas ou 40 lúcios ou enguias em um dia.",
+    "Korean": "3×3 양어장(통 연구로 해금)에서 물고기를 기릅니다: 물고기 10마리, 물 20통, 먹이 10개(거름, 채소, 동물 사료, 인육을 포함한 날고기 또는 썩은 음식)로 하루에 송어 60마리 또는 강꼬치고기나 장어 40마리를 얻습니다.",
+    "Polish": "Hodowla ryb 3×3 (badanie beczek) rozmnaża ryby: 10 ryb, 20 wiader wody i 10 paszy (nawóz, warzywa, karma dla zwierząt, surowe mięso, także ludzkie, lub zepsute jedzenie) dają w jeden dzień 60 pstrągów albo 40 szczupaków lub węgorzy.",
+    "Turkish": "3×3 Balık Çiftliği (fıçı araştırması) balık üretir: 10 balık, 20 kova su ve 10 yem (gübre, sebze, hayvan yemi, insan eti dahil çiğ et veya çürümüş yiyecek) bir günde 60 alabalık ya da 40 turna veya yılan balığı verir.",
+    "Italian": "Un allevamento ittico 3×3 (ricerca dei barili) alleva pesci: 10 pesci, 20 secchi d'acqua e 10 di mangime (letame, verdure, mangime animale, carne cruda, anche umana, o cibo marcio) danno in un giorno 60 trote o 40 lucci o anguille."
   },
   "More_Prisoners": {
     "English": "Raiders keep surrendering as your settlement grows, and merchants offer many more prisoners, more often.",
