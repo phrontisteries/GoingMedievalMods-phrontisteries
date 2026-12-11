@@ -17,7 +17,6 @@ import model3d, models
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-GAME_VERSION = "1.2.20"
 S = 8                      # supersampling factor for smooth edges
 OUT = 4                    # outline width (at 64px scale, before supersampling)
 
@@ -157,7 +156,7 @@ def preview(title, lines, art, top, bottom):
             y += 42
         y += 12
     sf = font(24, sans=True)
-    d.text((x, H - 96), f"for Going Medieval {GAME_VERSION}   ·   by phrontisteries", font=sf, fill=(222, 190, 120, 255))
+    d.text((x, H - 96), "by phrontisteries", font=sf, fill=(222, 190, 120, 255))
     return img.convert("RGB")
 
 
@@ -317,7 +316,7 @@ def hires(fn):
 PREVIEWS = {   # mod -> (title, lines, art, gradient top, gradient bottom)
     "Cold": ("Cold", ["Cold Shelf: actively cooled food storage, 10 piles.", "Cold Floors: every floor material, frost-patterned, in a dedicated build group.", "Lowest two temperature thresholds raised by 1°."],
              cold_preview_art, (36, 70, 104), (14, 26, 44)),
-    "Fish_Farming": ("Fish Farming", ["3×3 fish farm producing trout, pike and eel.", "Inputs: dung, vegetables or animal feed.", "Unlocked by the Barrel Making research."],
+    "Fish_Farming": ("Fish Farming", ["3×3 fish farm producing trout, pike and eel.", "Feed: dung, vegetables, animal feed, raw or rotten meat.", "Unlocked by the Barrel Making research."],
                      lambda: render_art(models.fish_farm, "building", 400), (30, 82, 96), (12, 32, 40)),
     "Fermenting Apple Cider": ("Apple Cider", ["Fermentation station recipe: apple cider.", "Ferments from apples, the same way as mash."],
                                lambda: render_art(models.fermenting_apple_cider, "item", 400), (110, 52, 34), (40, 18, 12)),
