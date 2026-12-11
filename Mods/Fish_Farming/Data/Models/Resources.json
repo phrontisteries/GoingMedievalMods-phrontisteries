@@ -2,39 +2,39 @@
   "repository": [
     {
       "id": "dung",
-      "category": -2147483136
+      "category": 528
     },
     {
       "id": "animal_feed",
-      "category": -1879048184
+      "category": 268435480
     },
     {
-      "id": "meat",
-      "category": -2147479336
+      "id": "meat_rot",
+      "category": 664
     },
     {
-      "id": "meat_human",
-      "category": -2147479336
+      "id": "vegetable_rot",
+      "category": 696
     },
     {
       "id": "cabbage",
-      "category": -2147479383
+      "category": 4281
     },
     {
       "id": "barley",
-      "category": -2080370519
+      "category": 67113145
     },
     {
       "id": "beet",
-      "category": -2147479383
+      "category": 4281
     },
     {
       "id": "carrot",
-      "category": -2147479383
+      "category": 4281
     },
     {
       "id": "mushroom",
-      "category": -2147479415
+      "category": 4249
     }
   ]
 }
