@@ -15,7 +15,7 @@
     "Italian": "Italiano"
   },
   "Better_Animals": {
-    "English": "Every animal can be tamed, penned, trained, haul and fight; animals and settlers carry 100× more; simpler diets, cats hunt pests, higher population caps.",
+    "English": "Every animal can be tamed, penned, and trained, and can haul and fight; animals and settlers carry 100× more; simpler diets, cats hunt pests, and population caps are higher.",
     "Chinese": "所有动物都可驯服、圈养、训练、搬运和战斗；动物和定居者负重提升100倍；饮食简化，猫会捕捉害虫，种群上限提高。",
     "French": "Tous les animaux peuvent être apprivoisés, parqués, dressés, transporter et combattre ; animaux et colons portent 100× plus ; régimes simplifiés, les chats chassent les nuisibles, populations max. accrues.",
     "Spanish": "Todos los animales se pueden domesticar, encerrar, entrenar, transportar y luchar; animales y colonos cargan 100× más; dietas simplificadas, los gatos cazan plagas y límites de población mayores.",
@@ -71,7 +71,7 @@
     "Italian": "La stazione di fermentazione trasforma 20 mele in 10 sidro in fermentazione, che diventa sidro di mele."
   },
   "Fine_Clothing_Worker": {
-    "English": "Settlers in Superior or Flawless clothing get big boosts to mood, work, movement, sleep, combat, healing and temperature tolerance, and can't catch fire.",
+    "English": "Settlers in Superior or Flawless clothing get big boosts to mood, work, movement, sleep, combat, healing, and temperature tolerance, and can't catch fire.",
     "Chinese": "身穿优良或完美品质服装的定居者在心情、工作、移动、睡眠、战斗、治疗和耐温方面大幅提升，且不会着火。",
     "French": "Les colons en vêtements supérieurs ou parfaits gagnent de gros bonus d'humeur, de travail, de déplacement, de sommeil, de combat, de soin et de tolérance à la température, et ne peuvent pas prendre feu.",
     "Spanish": "Los colonos con ropa superior o impecable obtienen grandes mejoras de ánimo, trabajo, movimiento, sueño, combate, curación y tolerancia a la temperatura, y no pueden incendiarse.",
@@ -85,7 +85,7 @@
     "Italian": "I coloni con abiti superiori o impeccabili ottengono grandi bonus a umore, lavoro, movimento, sonno, combattimento, guarigione e tolleranza alla temperatura, e non prendono fuoco."
   },
   "Fish_Farming": {
-    "English": "A 3×3 Fish Farm (barrel research) breeds fish: 10 fish, 20 water and 10 feed (dung, vegetables, animal feed, raw meat, human included, or rotten food) give 60 trout or 40 pike or eel in a day.",
+    "English": "A 3×3 Fish Farm (barrel research) breeds fish: 10 fish, 20 water, and 10 feed (dung, vegetables, animal feed, rotten food, or raw meat, human included) give 60 trout, 40 pike, or 40 eel in a day.",
     "Chinese": "3×3的养鱼场（木桶研究解锁）：10条鱼、20桶水和10份饲料（粪便、蔬菜、动物饲料、生肉（包括人肉）或腐烂食物）一天可产出60条鳟鱼，或40条梭鱼或鳗鱼。",
     "French": "Une pisciculture 3×3 (recherche des tonneaux) élève des poissons : 10 poissons, 20 seaux d'eau et 10 aliments (fumier, légumes, nourriture animale, viande crue, humaine comprise, ou nourriture pourrie) donnent 60 truites ou 40 brochets ou anguilles en un jour.",
     "Spanish": "Una piscifactoría de 3×3 (investigación de barriles) cría peces: 10 peces, 20 cubos de agua y 10 de alimento (estiércol, verduras, pienso, carne cruda, incluida la humana, o comida podrida) dan 60 truchas o 40 lucios o anguilas en un día.",
@@ -113,7 +113,7 @@
     "Italian": "I predoni continuano ad arrendersi man mano che l'insediamento cresce, e i mercanti offrono molti più prigionieri, più spesso."
   },
   "Mushroom Cropfield": {
-    "English": "Plant mushrooms in a cropfield (Agriculture I): they grow on any terrain at 0–45 °C, never get blight, are 10× more nutritious and spread fast. Get your first from traders.",
+    "English": "Plant mushrooms in a cropfield (Agriculture I): they grow on any terrain at 0–45 °C, never get blight, are 10× more nutritious, and spread fast. Get your first from traders.",
     "Chinese": "可在农田种植蘑菇（农业I）：在任何地形、0–45°C下生长，不会染病，营养提高10倍且蔓延迅速。首批蘑菇需向商人购买。",
     "French": "Cultivez des champignons en champ (Agriculture I) : ils poussent sur tout terrain entre 0 et 45 °C, ne tombent jamais malades, sont 10× plus nourrissants et s'étendent vite. Achetez les premiers aux marchands.",
     "Spanish": "Planta setas en un cultivo (Agricultura I): crecen en cualquier terreno entre 0 y 45 °C, nunca sufren plaga, son 10× más nutritivas y se extienden rápido. Compra las primeras a los mercaderes.",
@@ -127,7 +127,7 @@
     "Italian": "Coltiva funghi in un campo (Agricoltura I): crescono su qualsiasi terreno tra 0 e 45 °C, non si ammalano mai, sono 10× più nutrienti e si diffondono in fretta. Compra i primi dai mercanti."
   },
   "Heavy Crossbow Sniper": {
-    "English": "The heavy crossbow becomes a sniper: 360 armor-piercing damage, 45 m range, perfect accuracy, fast reload, no wear and full cover. Raiders and other factions no longer carry it.",
+    "English": "The heavy crossbow becomes a sniper: 360 armor-piercing damage, 45 m range, perfect accuracy, fast reload, no wear, and full cover. Raiders and other factions no longer carry it.",
     "Chinese": "重弩变为狙击武器：360点穿甲伤害、45米射程、百分百命中、快速装填、无耐久损耗、完全掩护。袭击者和其他派系不再携带重弩。",
     "French": "L'arbalète lourde devient une arme de tireur d'élite : 360 dégâts perforants, 45 m de portée, précision parfaite, rechargement rapide, aucune usure et couverture totale. Les pillards et autres factions ne la portent plus.",
     "Spanish": "La ballesta pesada se convierte en un arma de francotirador: 360 de daño perforante, 45 m de alcance, precisión perfecta, recarga rápida, sin desgaste y cobertura total. Los asaltantes y otras facciones ya no la llevan.",
@@ -141,7 +141,7 @@
     "Italian": "La balestra pesante diventa un'arma da cecchino: 360 danni perforanti, 45 m di gittata, precisione perfetta, ricarica rapida, nessuna usura e copertura totale. Predoni e altre fazioni non la portano più."
   },
   "Brokerastered": {
-    "English": "The Broker role trades and bargains better, negotiates cheaper, mines faster and more, learns Speechcraft and Mining quickly, and prefers trading, crafting, mining and art.",
+    "English": "The Broker role trades and bargains better, negotiates cheaper, mines faster and more, learns Speechcraft and Mining quickly, and prefers trading, crafting, mining, and art.",
     "Chinese": "经纪人角色的交易和议价能力更强、谈判花费更少、采矿更快更多，口才和采矿技能成长迅速，并偏好交易、制作、采矿和艺术工作。",
     "French": "Le rôle de courtier commerce et marchande mieux, négocie à moindre coût, mine plus vite et davantage, progresse vite en éloquence et en minage, et préfère le commerce, l'artisanat, le minage et l'art.",
     "Spanish": "El rol de corredor comercia y regatea mejor, negocia más barato, mina más rápido y más, aprende Oratoria y Minería rápido y prefiere comerciar, fabricar, minar y el arte.",
@@ -155,7 +155,7 @@
     "Italian": "Il ruolo di mediatore commercia e contratta meglio, negozia a minor costo, scava più in fretta e di più, impara rapidamente Eloquenza e Estrazione e preferisce commercio, artigianato, estrazione e arte."
   },
   "More_Creation_Points": {
-    "English": "New settlers: up to 1000 creation points, 40 perks and 20 passions.",
+    "English": "New settlers: up to 1000 creation points, 40 perks, and 20 passions.",
     "Chinese": "新定居者：最多1000创建点数、40个特质和20个热情。",
     "French": "Nouveaux colons : jusqu'à 1000 points de création, 40 atouts et 20 passions.",
     "Spanish": "Nuevos colonos: hasta 1000 puntos de creación, 40 rasgos y 20 pasiones.",
