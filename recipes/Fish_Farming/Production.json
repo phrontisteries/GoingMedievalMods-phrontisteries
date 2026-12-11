@@ -6,7 +6,7 @@
       "locKeys": [
         {
           "languageName": "English",
-          "name": "Trout (60 ~24H)",
+          "name": "resource_name_trout_fish",
           "info": "resource_info_trout_fish"
         }
       ],
@@ -85,7 +85,7 @@
       "locKeys": [
         {
           "languageName": "English",
-          "name": "Pike (40 ~24H)",
+          "name": "resource_name_pike_fish",
           "info": "resource_info_pike_fish"
         }
       ],
@@ -164,7 +164,7 @@
       "locKeys": [
         {
           "languageName": "English",
-          "name": "Eel (40 ~24H)",
+          "name": "resource_name_eel",
           "info": "resource_info_eel"
         }
       ],
