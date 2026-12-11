@@ -38,6 +38,9 @@ Adding a mod's `Job.json` makes the game run `JobRepository.Deserialize()` again
 ### Mods that left a list item out did not remove it (fixed in 1.2.24)
 Built on the guide's "lists replace" rule, three mods wrote whole lists, and the game merged them instead. Heavy Crossbow Sniper's archers lost their shields and kept the heavy crossbow (both weapon groups matched the shield group). Brokerastered kept the four preferences it meant to remove. Mushroom Cropfield's young mushrooms got a second yield range next to the vanilla one. Each now writes only its changes and uses `#REMOVE` for what has to go.
 
+### "Until you have" counts the resource named like the recipe's `id`
+The production menu's "Until you have" stops when the settlement holds the target amount of the resource whose `id` (or `groupIdentifier`) equals the **recipe's** `id`, not of what the recipe produces. A recipe such as `trout_fish_veg` (which produces `trout_fish`) counts 0 and never stops. Give such recipes `"ignoreProductionModeUI": [2]`, as the game does for burning bodies, repairs and training: the menu then offers only "Amount" and "Forever".
+
 ### ModInfo.json tags must be a flat list of known tags (mod missing from the menu)
 The game reads `ModInfo.json` into `NSMedieval.Modding.ModModel` with `string[] tags` mapped to the `ModTag` enum: `General`, `Localization`, `Scenario`, `Character`, `Map`. A nested list (`[["General","Combat"]]`, an old MakeMod bug) stops the mod loading and it disappears from the Mods menu; tags such as `Combat` or `Food` are not game tags. `Test-Mods.ps1` checks both; MakeMod drops unknown tags with a warning.
 
