@@ -1,22 +1,6 @@
 {
   "repository": [
     {
-      "id": "dung",
-      "category": 528
-    },
-    {
-      "id": "animal_feed",
-      "category": 268435480
-    },
-    {
-      "id": "meat_rot",
-      "category": 664
-    },
-    {
-      "id": "vegetable_rot",
-      "category": 696
-    },
-    {
       "id": "cabbage",
       "category": 4281
     },
@@ -33,8 +17,44 @@
       "category": 4281
     },
     {
+      "id": "trout_fish",
+      "category": 4296
+    },
+    {
+      "id": "pike_fish",
+      "category": 4296
+    },
+    {
       "id": "mushroom",
       "category": 4249
+    },
+    {
+      "id": "smoked_fish",
+      "category": 4104
+    },
+    {
+      "id": "smoked_meat",
+      "category": 4104
+    },
+    {
+      "id": "smoked_meat_human",
+      "category": 4104
+    },
+    {
+      "id": "animal_feed",
+      "category": 268435480
+    },
+    {
+      "id": "dung",
+      "category": 528
+    },
+    {
+      "id": "meat_rot",
+      "category": 664
+    },
+    {
+      "id": "vegetable_rot",
+      "category": 696
     }
   ]
 }

@@ -77,13 +77,6 @@
           "devName": "spawnProduct",
           "type": "spawnProduct"
         }
-      ],
-      "forbiddenOnStart": [
-        "trout_fish",
-        "pike_fish",
-        "smoked_fish",
-        "smoked_meat",
-        "smoked_meat_human"
       ]
     },
     {
@@ -163,13 +156,6 @@
           "devName": "spawnProduct",
           "type": "spawnProduct"
         }
-      ],
-      "forbiddenOnStart": [
-        "trout_fish",
-        "pike_fish",
-        "smoked_fish",
-        "smoked_meat",
-        "smoked_meat_human"
       ]
     },
     {
@@ -249,13 +235,6 @@
           "devName": "spawnProduct",
           "type": "spawnProduct"
         }
-      ],
-      "forbiddenOnStart": [
-        "trout_fish",
-        "pike_fish",
-        "smoked_fish",
-        "smoked_meat",
-        "smoked_meat_human"
       ]
     }
   ]
