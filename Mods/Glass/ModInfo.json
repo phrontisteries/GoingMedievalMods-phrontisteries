@@ -1,0 +1,11 @@
+{
+  "id": "phrontisteries.glass",
+  "name": "Glass",
+  "description": "English: Adds a Glass Wall and a Glass Floor that let daylight through to the levels below and strengthen it, so trees and crops can grow underground. Made from limestone and ash.\n中文: 新增玻璃墙和玻璃地板，让阳光照到下方各层并增强，使树木和作物可以在地下生长。由石灰石和灰烬制成。\nFrançais: Ajoute un mur en verre et un sol en verre qui laissent passer la lumière du jour vers les niveaux inférieurs et l'intensifient, pour faire pousser arbres et cultures sous terre. Faits de calcaire et de cendre.\nEspañol: Añade un muro de vidrio y un piso de vidrio que dejan pasar la luz del día a los niveles inferiores y la intensifican, para cultivar árboles y cosechas bajo tierra. Hechos de piedra caliza y ceniza.\nDeutsch: Fügt eine Glaswand und einen Glasboden hinzu, die Tageslicht auf die unteren Ebenen durchlassen und verstärken, sodass Bäume und Feldfrüchte unterirdisch wachsen. Aus Kalkstein und Asche.\nРусский: Добавляет стеклянную стену и стеклянный пол, которые пропускают дневной свет на нижние уровни и усиливают его, чтобы деревья и посевы росли под землёй. Делаются из известняка и золы.\n日本語: 日光を下の階へ通して強めるガラスの壁とガラスの床を追加。地下でも木や作物が育ちます。石灰岩と灰で作ります。\nPortuguês: Adiciona uma parede de vidro e um piso de vidro que deixam a luz do dia passar para os níveis abaixo e a intensificam, para cultivar árvores e plantações no subsolo. Feitos de calcário e cinzas.\n한국어: 햇빛을 아래층으로 통과시키고 강화하는 유리 벽과 유리 바닥을 추가하여 지하에서도 나무와 작물을 기를 수 있습니다. 석회암과 재로 만듭니다.\nPolski: Dodaje szklaną ścianę i szklaną podłogę, które przepuszczają światło dzienne na niższe poziomy i je wzmacniają, dzięki czemu drzewa i uprawy rosną pod ziemią. Z wapienia i popiołu.\nTürkçe: Gün ışığını alt katlara geçirip güçlendiren bir Cam Duvar ve Cam Zemin ekler; böylece ağaçlar ve ekinler yer altında büyüyebilir. Kireçtaşı ve külden yapılır.\nItaliano: Aggiunge un muro di vetro e un pavimento di vetro che lasciano passare la luce del giorno ai livelli inferiori e la intensificano, per far crescere alberi e colture sottoterra. Fatti di calcare e cenere.\n\nSource, issues and suggestions: https://github.com/phrontisteries/GoingMedievalMods-phrontisteries",
+  "author": "phrontisteries",
+  "modVersion": "1.2.26.14",
+  "gameVersion": "1.2.26",
+  "tags": [
+    "General"
+  ]
+}

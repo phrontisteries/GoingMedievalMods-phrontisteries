@@ -1,0 +1,783 @@
+{
+  "repository": [
+    {
+      "id": "glass_wall",
+      "iconPath": "phrontisteries_glass_wall",
+      "locKeys": [
+        {
+          "languageName": "English",
+          "name": "Glass Wall",
+          "info": "A block of clear glass. Daylight passes through it and grows stronger."
+        },
+        {
+          "languageName": "Chinese",
+          "name": "玻璃墙",
+          "info": "一块透明玻璃。阳光可以穿过它并变得更强。"
+        },
+        {
+          "languageName": "French",
+          "name": "Mur en verre",
+          "info": "Un bloc de verre transparent. La lumière du jour le traverse et s'intensifie."
+        },
+        {
+          "languageName": "Spanish",
+          "name": "Muro de vidrio",
+          "info": "Un bloque de vidrio transparente. La luz del día lo atraviesa y se intensifica."
+        },
+        {
+          "languageName": "German",
+          "name": "Glaswand",
+          "info": "Ein Block aus klarem Glas. Tageslicht fällt hindurch und wird stärker."
+        },
+        {
+          "languageName": "Russian",
+          "name": "Стеклянная стена",
+          "info": "Блок прозрачного стекла. Дневной свет проходит сквозь него и усиливается."
+        },
+        {
+          "languageName": "Japanese",
+          "name": "ガラスの壁",
+          "info": "透明なガラスのブロック。日光を通し、さらに強めます。"
+        },
+        {
+          "languageName": "Portugese",
+          "name": "Parede de Vidro",
+          "info": "Um bloco de vidro transparente. A luz do dia passa por ele e fica mais forte."
+        },
+        {
+          "languageName": "Korean",
+          "name": "유리 벽",
+          "info": "투명한 유리 블록입니다. 햇빛이 통과하며 더 강해집니다."
+        },
+        {
+          "languageName": "Polish",
+          "name": "Szklana ściana",
+          "info": "Blok przezroczystego szkła. Światło dzienne przechodzi przez niego i staje się silniejsze."
+        },
+        {
+          "languageName": "Turkish",
+          "name": "Cam Duvar",
+          "info": "Saydam bir cam blok. Gün ışığı içinden geçer ve güçlenir."
+        },
+        {
+          "languageName": "Italian",
+          "name": "Muro di Vetro",
+          "info": "Un blocco di vetro trasparente. La luce del giorno lo attraversa e si intensifica."
+        }
+      ],
+      "prefabID": "wall_element",
+      "previewPrefabID": "base_constructable_preview",
+      "occlusionCullingMode": "CanBeOccludedOnly",
+      "cantFailConstruction": true,
+      "buildItem": "hammer_item",
+      "buildTime": 9,
+      "size": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "boxColliderSettings": {
+        "centerOffset": {
+          "x": 0,
+          "y": 1.5,
+          "z": 0
+        },
+        "sizeOffset": {
+          "x": 1,
+          "y": 3,
+          "z": 1
+        }
+      },
+      "combatBoxColliderSettings": {
+        "centerOffset": {
+          "x": 0,
+          "y": 1.5,
+          "z": 0
+        },
+        "sizeOffset": {
+          "x": 1.1,
+          "y": 3,
+          "z": 1.1
+        }
+      },
+      "buildingCategoryUI": "Base",
+      "buildingSubCategoryUI": "SubCtgWall",
+      "soundMaterialCategory": 2,
+      "soundWalkableMaterialCategory": 3,
+      "buildingType": 2,
+      "constructableBaseCategory": 1,
+      "placementType": 1,
+      "materials": {
+        "keys": [
+          "limestone",
+          "ash"
+        ],
+        "values": [
+          3,
+          2
+        ]
+      },
+      "replacementFlag": 4,
+      "upgradeToFlag": 2098690,
+      "maxPoolCount": 30,
+      "refillThreshold": 10,
+      "placeableBellowOthers": false,
+      "transfersStability": true,
+      "canPlaceOnBeam": true,
+      "layerShadowOffset": -2,
+      "layerHideOffset": -0.5,
+      "attackTraversePenalty": 0,
+      "cover": 1,
+      "wealthPoints": 4,
+      "beautyBlocker": true,
+      "defaultThermalModelID": "glass_wall",
+      "flammability": 0,
+      "heatDamageThreshold": 90,
+      "heatDamage": 0.5,
+      "isVerticalFireBlocker": true,
+      "stats": [
+        {
+          "debugName": "Hitpoints",
+          "type": 1,
+          "initialValue": 450,
+          "attributes": {
+            "max": [
+              {
+                "baseValue": 450
+              }
+            ]
+          }
+        }
+      ],
+      "destroyParticles": "destroy_limestone_wall",
+      "hasDestructionAnimation": true,
+      "meshVariationCanRotate": true,
+      "useLOD": true,
+      "variationLists": [
+        {
+          "name": "list01",
+          "variations": [
+            {
+              "name": "default",
+              "icon": "structure_var_default",
+              "slots": [
+                {
+                  "id": "1",
+                  "slot": "baseMesh",
+                  "slotType": "Mesh",
+                  "value": "phrontisteries_glass_wall"
+                },
+                {
+                  "id": "2",
+                  "slot": "baseMeshLOD0",
+                  "slotType": "Mesh",
+                  "value": "phrontisteries_glass_wall"
+                },
+                {
+                  "id": "3",
+                  "slot": "baseMeshSC",
+                  "slotType": "Mesh",
+                  "value": "wall_element_square_SC"
+                }
+              ]
+            },
+            {
+              "name": "end",
+              "icon": "structure_var_default",
+              "slots": [
+                {
+                  "id": "1",
+                  "slot": "baseMesh",
+                  "slotType": "Mesh",
+                  "value": "phrontisteries_glass_wall"
+                },
+                {
+                  "id": "2",
+                  "slot": "baseMeshLOD0",
+                  "slotType": "Mesh",
+                  "value": "phrontisteries_glass_wall"
+                },
+                {
+                  "id": "3",
+                  "slot": "baseMeshSC",
+                  "slotType": "Mesh",
+                  "value": "wall_element_square_SC"
+                }
+              ]
+            },
+            {
+              "name": "line",
+              "icon": "structure_var_default",
+              "slots": [
+                {
+                  "id": "1",
+                  "slot": "baseMesh",
+                  "slotType": "Mesh",
+                  "value": "phrontisteries_glass_wall"
+                },
+                {
+                  "id": "2",
+                  "slot": "baseMeshLOD0",
+                  "slotType": "Mesh",
+                  "value": "phrontisteries_glass_wall"
+                },
+                {
+                  "id": "3",
+                  "slot": "baseMeshSC",
+                  "slotType": "Mesh",
+                  "value": "wall_element_square_SC"
+                }
+              ]
+            },
+            {
+              "name": "corner",
+              "icon": "structure_var_default",
+              "slots": [
+                {
+                  "id": "1",
+                  "slot": "baseMesh",
+                  "slotType": "Mesh",
+                  "value": "phrontisteries_glass_wall"
+                },
+                {
+                  "id": "2",
+                  "slot": "baseMeshLOD0",
+                  "slotType": "Mesh",
+                  "value": "phrontisteries_glass_wall"
+                },
+                {
+                  "id": "3",
+                  "slot": "baseMeshSC",
+                  "slotType": "Mesh",
+                  "value": "wall_element_square_SC"
+                }
+              ]
+            },
+            {
+              "name": "edge",
+              "icon": "structure_var_default",
+              "slots": [
+                {
+                  "id": "1",
+                  "slot": "baseMesh",
+                  "slotType": "Mesh",
+                  "value": "phrontisteries_glass_wall"
+                },
+                {
+                  "id": "2",
+                  "slot": "baseMeshLOD0",
+                  "slotType": "Mesh",
+                  "value": "phrontisteries_glass_wall"
+                },
+                {
+                  "id": "3",
+                  "slot": "baseMeshSC",
+                  "slotType": "Mesh",
+                  "value": "wall_element_square_SC"
+                }
+              ]
+            },
+            {
+              "name": "middle",
+              "icon": "structure_var_default",
+              "slots": [
+                {
+                  "id": "1",
+                  "slot": "baseMesh",
+                  "slotType": "Mesh",
+                  "value": "phrontisteries_glass_wall"
+                },
+                {
+                  "id": "2",
+                  "slot": "baseMeshLOD0",
+                  "slotType": "Mesh",
+                  "value": "phrontisteries_glass_wall"
+                },
+                {
+                  "id": "3",
+                  "slot": "baseMeshSC",
+                  "slotType": "Mesh",
+                  "value": "wall_element_square_SC"
+                }
+              ]
+            }
+          ],
+          "hideInUI": true
+        },
+        {
+          "name": "list02",
+          "hideInUI": true,
+          "variations": [
+            {
+              "name": "defaultMaterialParametars",
+              "icon": "structure_var_default",
+              "slots": [
+                {
+                  "id": "1",
+                  "slot": "albedo",
+                  "slotType": "Texture",
+                  "value": "phrontisteries_glass_wall_dots"
+                },
+                {
+                  "id": "2",
+                  "slot": "triplanarAlbedo",
+                  "slotType": "Texture",
+                  "value": "Limestone_Wall_diffuse"
+                },
+                {
+                  "id": "3",
+                  "slot": "triplanarNormal",
+                  "slotType": "Texture",
+                  "value": "Limestone_Wall_normal"
+                },
+                {
+                  "id": "4",
+                  "slot": "triplanarNormal",
+                  "slotType": "ShaderParam",
+                  "shaderParam": {
+                    "variableName": "_TriplanarTiling",
+                    "floatValue": 0.29
+                  }
+                },
+                {
+                  "id": "5",
+                  "slot": "triplanarNormal",
+                  "slotType": "ShaderParam",
+                  "shaderParam": {
+                    "variableName": "_TriplanarNormalScale",
+                    "floatValue": 1
+                  }
+                },
+                {
+                  "id": "6",
+                  "slot": "triplanarNormal",
+                  "slotType": "ShaderParam",
+                  "shaderParam": {
+                    "variableName": "_TriplanarColor",
+                    "colorValue": "#8FC7E8"
+                  }
+                },
+                {
+                  "id": "7",
+                  "slot": "triplanarNormal",
+                  "slotType": "ShaderParam",
+                  "shaderParam": {
+                    "variableName": "_GrassDetailBottomScaleOffset",
+                    "vector2Value": {
+                      "x": 1.39,
+                      "y": -0.14
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "hideAutomaticMeshCheckbox": true
+    },
+    {
+      "id": "glass_floor",
+      "iconPath": "phrontisteries_glass_floor",
+      "locKeys": [
+        {
+          "languageName": "English",
+          "name": "Glass Floor",
+          "info": "A floor of clear glass. Daylight passes through it to the level below and grows stronger."
+        },
+        {
+          "languageName": "Chinese",
+          "name": "玻璃地板",
+          "info": "透明玻璃地板。阳光可以穿过它照到下一层，并变得更强。"
+        },
+        {
+          "languageName": "French",
+          "name": "Sol en verre",
+          "info": "Un sol en verre transparent. La lumière du jour le traverse jusqu'au niveau inférieur et s'intensifie."
+        },
+        {
+          "languageName": "Spanish",
+          "name": "Piso de vidrio",
+          "info": "Un piso de vidrio transparente. La luz del día lo atraviesa hasta el nivel inferior y se intensifica."
+        },
+        {
+          "languageName": "German",
+          "name": "Glasboden",
+          "info": "Ein Boden aus klarem Glas. Tageslicht fällt hindurch auf die Ebene darunter und wird stärker."
+        },
+        {
+          "languageName": "Russian",
+          "name": "Стеклянный пол",
+          "info": "Пол из прозрачного стекла. Дневной свет проходит сквозь него на уровень ниже и усиливается."
+        },
+        {
+          "languageName": "Japanese",
+          "name": "ガラスの床",
+          "info": "透明なガラスの床。日光を下の階へ通し、さらに強めます。"
+        },
+        {
+          "languageName": "Portugese",
+          "name": "Piso de Vidro",
+          "info": "Um piso de vidro transparente. A luz do dia passa por ele até o nível abaixo e fica mais forte."
+        },
+        {
+          "languageName": "Korean",
+          "name": "유리 바닥",
+          "info": "투명한 유리 바닥입니다. 햇빛이 아래층까지 통과하며 더 강해집니다."
+        },
+        {
+          "languageName": "Polish",
+          "name": "Szklana podłoga",
+          "info": "Podłoga z przezroczystego szkła. Światło dzienne przechodzi przez nią na niższy poziom i staje się silniejsze."
+        },
+        {
+          "languageName": "Turkish",
+          "name": "Cam Zemin",
+          "info": "Saydam cam zemin. Gün ışığı içinden geçerek alt kata ulaşır ve güçlenir."
+        },
+        {
+          "languageName": "Italian",
+          "name": "Pavimento di Vetro",
+          "info": "Un pavimento di vetro trasparente. La luce del giorno lo attraversa fino al livello inferiore e si intensifica."
+        }
+      ],
+      "prefabID": "floor_element",
+      "previewPrefabID": "base_constructable_preview",
+      "occlusionCullingMode": "CanBeOccludedOnly",
+      "cantFailConstruction": true,
+      "buildAnimationTrigger": "BuildDown",
+      "buildItem": "hammer_item",
+      "buildTime": 2.3,
+      "size": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "boxColliderSettings": {
+        "centerOffset": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "sizeOffset": {
+          "x": 1,
+          "y": 0.4,
+          "z": 1
+        }
+      },
+      "combatBoxColliderSettings": {
+        "centerOffset": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "sizeOffset": {
+          "x": 1,
+          "y": 0.1,
+          "z": 1
+        }
+      },
+      "buildingCategoryUI": "Base",
+      "buildingSubCategoryUI": "SubCtgFloor",
+      "soundMaterialCategory": 2,
+      "soundWalkableMaterialCategory": 3,
+      "buildingType": 4,
+      "constructableBaseCategory": 1,
+      "placementType": 2,
+      "materials": {
+        "keys": [
+          "limestone",
+          "ash"
+        ],
+        "values": [
+          1,
+          1
+        ]
+      },
+      "pathfindingPenalty": 750,
+      "walkSpeedMultiplier": 0.95,
+      "walkSpeedMultiplierConstruction": 0.85,
+      "upgradeToFlag": 4,
+      "maxPoolCount": 500,
+      "refillThreshold": 100,
+      "placeableBellowOthers": true,
+      "transfersStability": false,
+      "canPlaceOnBeam": true,
+      "layerShadowOffset": -1,
+      "layerHideOffset": -1,
+      "attackTraversePenalty": 0,
+      "cover": 1,
+      "wealthPoints": 0.5,
+      "beautyInput": 1.5,
+      "defaultThermalModelID": "glass_floor",
+      "flammability": 0,
+      "heatDamageThreshold": 120,
+      "heatDamage": 0.5,
+      "isVerticalFireBlocker": true,
+      "stats": [
+        {
+          "debugName": "Hitpoints",
+          "type": 1,
+          "initialValue": 75,
+          "attributes": {
+            "max": [
+              {
+                "baseValue": 75
+              }
+            ]
+          }
+        }
+      ],
+      "destroyParticles": "destroy_limestone_wall",
+      "meshVariationCanRotate": true,
+      "useLOD": true,
+      "variationLists": [
+        {
+          "name": "list01",
+          "variations": [
+            {
+              "name": "default",
+              "icon": "structure_var_default",
+              "slots": [
+                {
+                  "id": "1",
+                  "slot": "baseMesh",
+                  "slotType": "Mesh",
+                  "value": "phrontisteries_glass_floor_default"
+                },
+                {
+                  "id": "2",
+                  "slot": "baseMeshLOD0",
+                  "slotType": "Mesh",
+                  "value": "phrontisteries_glass_floor_default"
+                }
+              ]
+            },
+            {
+              "name": "corner",
+              "icon": "structure_var_floor_corner",
+              "slots": [
+                {
+                  "id": "1",
+                  "slot": "baseMesh",
+                  "slotType": "Mesh",
+                  "value": "phrontisteries_glass_floor_corner"
+                },
+                {
+                  "id": "2",
+                  "slot": "baseMeshLOD0",
+                  "slotType": "Mesh",
+                  "value": "phrontisteries_glass_floor_corner"
+                }
+              ]
+            },
+            {
+              "name": "edge",
+              "icon": "structure_var_floor_edge",
+              "slots": [
+                {
+                  "id": "1",
+                  "slot": "baseMesh",
+                  "slotType": "Mesh",
+                  "value": "phrontisteries_glass_floor_edge"
+                },
+                {
+                  "id": "2",
+                  "slot": "baseMeshLOD0",
+                  "slotType": "Mesh",
+                  "value": "phrontisteries_glass_floor_edge"
+                }
+              ]
+            },
+            {
+              "name": "end",
+              "icon": "structure_var_floor_end",
+              "slots": [
+                {
+                  "id": "1",
+                  "slot": "baseMesh",
+                  "slotType": "Mesh",
+                  "value": "phrontisteries_glass_floor_end"
+                },
+                {
+                  "id": "2",
+                  "slot": "baseMeshLOD0",
+                  "slotType": "Mesh",
+                  "value": "phrontisteries_glass_floor_end"
+                }
+              ]
+            },
+            {
+              "name": "line",
+              "icon": "structure_var_floor_line",
+              "slots": [
+                {
+                  "id": "1",
+                  "slot": "baseMesh",
+                  "slotType": "Mesh",
+                  "value": "phrontisteries_glass_floor_line"
+                },
+                {
+                  "id": "2",
+                  "slot": "baseMeshLOD0",
+                  "slotType": "Mesh",
+                  "value": "phrontisteries_glass_floor_line"
+                }
+              ]
+            },
+            {
+              "name": "single",
+              "icon": "structure_var_floor_single",
+              "slots": [
+                {
+                  "id": "1",
+                  "slot": "baseMesh",
+                  "slotType": "Mesh",
+                  "value": "phrontisteries_glass_floor_single"
+                },
+                {
+                  "id": "2",
+                  "slot": "baseMeshLOD0",
+                  "slotType": "Mesh",
+                  "value": "phrontisteries_glass_floor_single"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "list02",
+          "hideInUI": true,
+          "variations": [
+            {
+              "name": "defaultMaterialParametars",
+              "icon": "structure_var_default",
+              "slots": [
+                {
+                  "id": "1",
+                  "slot": "floorAlbedo",
+                  "slotType": "Texture",
+                  "value": "phrontisteries_glass_floor_clear"
+                },
+                {
+                  "id": "2",
+                  "slot": "floorNormal",
+                  "slotType": "Texture",
+                  "value": ""
+                },
+                {
+                  "id": "12",
+                  "slot": "floorAlbedo",
+                  "slotType": "ShaderParam",
+                  "shaderParam": {
+                    "variableName": "_FloorSheetSize",
+                    "vector2Value": {
+                      "x": 1,
+                      "y": 1
+                    }
+                  }
+                },
+                {
+                  "id": "13",
+                  "slot": "floorAlbedo",
+                  "slotType": "ShaderParam",
+                  "shaderParam": {
+                    "variableName": "_FloorSheetOffset",
+                    "vector2Value": {
+                      "x": 1,
+                      "y": 1
+                    }
+                  }
+                },
+                {
+                  "id": "3",
+                  "slot": "floorNormal",
+                  "slotType": "ShaderParam",
+                  "shaderParam": {
+                    "variableName": "_FloorTiling",
+                    "floatValue": 1
+                  }
+                },
+                {
+                  "id": "4",
+                  "slot": "floorNormal",
+                  "slotType": "ShaderParam",
+                  "shaderParam": {
+                    "variableName": "_FloorTilingOffset",
+                    "floatValue": 0.5
+                  }
+                },
+                {
+                  "id": "5",
+                  "slot": "floorNormal",
+                  "slotType": "ShaderParam",
+                  "shaderParam": {
+                    "variableName": "_FloorNormalScale",
+                    "floatValue": 0
+                  }
+                },
+                {
+                  "id": "6",
+                  "slot": "floorNormal",
+                  "slotType": "ShaderParam",
+                  "shaderParam": {
+                    "variableName": "_Metallic",
+                    "floatValue": 0
+                  }
+                },
+                {
+                  "id": "7",
+                  "slot": "floorNormal",
+                  "slotType": "ShaderParam",
+                  "shaderParam": {
+                    "variableName": "_Smoothness",
+                    "floatValue": 0.3
+                  }
+                },
+                {
+                  "id": "8",
+                  "slot": "floorNormal",
+                  "slotType": "ShaderParam",
+                  "shaderParam": {
+                    "variableName": "_FloorColorAdd",
+                    "colorValue": "#000000"
+                  }
+                },
+                {
+                  "id": "9",
+                  "slot": "floorNormal",
+                  "slotType": "ShaderParam",
+                  "shaderParam": {
+                    "variableName": "_FloorColorMultiply",
+                    "colorValue": "#FFFFFF"
+                  }
+                },
+                {
+                  "id": "10",
+                  "slot": "floorNormal",
+                  "slotType": "ShaderParam",
+                  "shaderParam": {
+                    "variableName": "_ElementColor",
+                    "colorValue": "#8FC7E8"
+                  }
+                },
+                {
+                  "id": "11",
+                  "slot": "floorNormal",
+                  "slotType": "ShaderParam",
+                  "shaderParam": {
+                    "variableName": "_GrassDetailScaleOffset",
+                    "vector2Value": {
+                      "x": 1.23,
+                      "y": 0.19
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

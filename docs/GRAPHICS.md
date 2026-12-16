@@ -1,6 +1,6 @@
 # Graphics
 
-Branch `1.2.20` (formerly `1.2.17`) explores giving the mods their own art. Most of it is drawn from scratch and covered by the repo's MIT license. The exceptions are made from the game's own art and stay Foxy Voxel's: the Cold textures, icons, and preview, and the Mushroom Cropfield icon and preview (see the License section of the README).
+Branch `1.2.20` (formerly `1.2.17`) explores giving the mods their own art. Most of it is drawn from scratch and covered by the repo's MIT license. The exceptions are made from the game's own art and stay Foxy Voxel's: the Cold textures, icons, and preview, the Glass icons, and the Mushroom Cropfield icon and preview (see the License section of the README).
 
 ## What the game supports
 
@@ -17,6 +17,7 @@ Per Foxy Voxel's [modding guide](https://foxyvoxel.io/2025/03/13/modding-guide-p
 | Mod | Icons (`iconPath`, 128×128) | In the world | Preview |
 |---|---|---|---|
 | Cold | `phrontisteries_cold_shelf`, `phrontisteries_cold_floor` | Cold Floor tinted cool blue (floor shader `_FloorColorMultiply` / `_FloorColorAdd`, no build needed). Frosted shelf model once built in Unity. | new |
+| Glass | `phrontisteries_glass_wall`, `phrontisteries_glass_floor` (`tools/art/make_glass_icons.py`) | Clear wall block and clear floor with a thin border, built without Unity by `tools/art/make_glass_assets.py` | new: a tree under glass |
 | Fermenting Apple Cider | `phrontisteries_fermenting_apple_cider` (resource and recipe) | (resource) | new |
 | Fish Farming | `phrontisteries_fish_farm` | Empty 3×3 fish-tub model once built in Unity (until then the saltpeter-pit model). While producing, the game's built-in working effect plays. | new |
 | Better_Animals, Faster Region Travel, Fine Clothing Worker, More Prisoners | (no new items) | | new: 3D renders of a sheep at its trough, a covered cart, a fine tunic on a stand, and a white flag of surrender |
@@ -56,6 +57,8 @@ You can also drop hand-made PNGs into `recipes\<Mod>\Sprites\` and skip the scri
 ## Limits of the game's mod system
 
 - A building has one model; it cannot change with production stages. The only state visual is a built-in effect while it works (`productionEffectPrefabId`), and mods cannot add new effects.
+- No new materials, so no smooth transparency: the wall and floor shaders draw a texture point or skip it. Glass is clear with sparse solid points, redrawn for every mipmap so they look the same at any zoom.
+- Walls join into corners and lines only for five of the game's own walls (fixed ids). Floors join for any floor with the variations default, corner, edge, end, line, and single.
 - Storage shelves must be modelled empty: the game draws the stored piles on them at the shelf's display slots.
 
 ## Ideas for next steps
