@@ -1,0 +1,18 @@
+{
+  "repository": [
+    {
+      "id": "glass_wall",
+      "emission": 0,
+      "insulation": 0.72,
+      "insulationVertical": 0.87,
+      "lightTransmission": 3
+    },
+    {
+      "id": "glass_floor",
+      "emission": 0,
+      "insulation": 0,
+      "insulationVertical": 0.7,
+      "lightTransmission": 3
+    }
+  ]
+}

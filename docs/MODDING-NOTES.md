@@ -1,6 +1,6 @@
 # Modding notes
 
-What we have learned about how Going Medieval loads JSON mods, and the problems these tools guard against. Last checked against game version 1.2.24.
+What we have learned about how Going Medieval loads JSON mods, and the problems these tools guard against. Last checked against game version 1.2.24 (daylight: 1.2.26).
 
 ## Where things are
 
@@ -29,6 +29,14 @@ Read from the game's own merge code (`NSEipix.ObjectMapper.MultipleJsonPreproces
 
 ## Own build-menu group for a set of buildings
 The build menu groups buildings by `buildingSubCategoryUI`, a fixed list in the game's code (`NSMedieval.Types.BuildingSubCategoryUI`); a mod cannot add new values. The list has three spare values the game never uses: `NotInUse1`, `NotInUse2`, and `NotInUse3`. Giving a mod's buildings one of these puts them in a group of their own (tested on 1.2.17: the Cold Floor got its own button under Base and saves with the floor already built loaded normally). The group is always listed last under Base, whichever spare value is used (NotInUse1 and NotInUse3 both tested): mod buildings load after the game's own, and the menu lists groups in load order.
+
+## Daylight underground (Glass)
+Read from the game's code and its `TemperatureComputeShader` (1.2.26).
+- `lightTransmission` in `ThermalModels.json` sets how much daylight passes through a building: 0 (the default) none, 1 = 70%, 2 = 100%, 3 = 120%. Natural soil always blocks it.
+- Layers multiply, up to a cap, so stacked glass strengthens the light. A wall counts twice per level (its side and its top), a floor once.
+- Light reaches a cell along rays 8 cells long that must end above ground, so a shaft has to widen towards the top.
+- Trees also check the cell directly above them for anything built, glass included: leave a hole there.
+- The highest level (15) takes a floor, not a wall, and level 0 is granite, where trees do not grow.
 
 ## Pitfalls found so far
 

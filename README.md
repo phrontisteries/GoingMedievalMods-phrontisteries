@@ -2,7 +2,7 @@
 
 [Going Medieval](https://store.steampowered.com/app/1029780/Going_Medieval/) mods by **phrontisteries**, and the PowerShell tooling that builds them from the game's own data, so they can be rebuilt after every game update.
 
-Built for game version **1.2.24**.
+Built for game version **1.2.24**. Glass is built for 1.2.26.
 
 ## The mods
 
@@ -17,6 +17,7 @@ Found a bug or have an idea? [Open an issue](https://github.com/phrontisteries/G
 | [Fermenting Apple Cider](Mods/Fermenting%20Apple%20Cider) | [3681708241](https://steamcommunity.com/sharedfiles/filedetails/?id=3681708241) | The fermentation station makes apple cider. |
 | [Fine Clothing Worker](Mods/Fine_Clothing_Worker) | [3681706422](https://steamcommunity.com/sharedfiles/filedetails/?id=3681706422) | Settlers in Superior/Flawless apparel work, walk, rest and fight better. |
 | [Fish Farming](Mods/Fish_Farming) | [3681706482](https://steamcommunity.com/sharedfiles/filedetails/?id=3681706482) | A fish farm that breeds trout, pike and eel (unlocked with barrel making). |
+| [Glass](Mods/Glass) | not yet | Glass Wall and Glass Floor (limestone and ash) that pass daylight to the levels below and strengthen it, so trees and crops can grow underground. |
 | [Heavy Crossbow Sniper](Mods/Heavy%20Crossbow%20Sniper) | [3458906692](https://steamcommunity.com/sharedfiles/filedetails/?id=3458906692) | The heavy crossbow becomes a long-range sniper weapon (360 armor-piercing damage, 45 m, perfect accuracy, fast reload, full cover); NPCs no longer spawn with it. |
 | [More Creation Points](Mods/More_Creation_Points) | [3841981912](https://steamcommunity.com/sharedfiles/filedetails/?id=3841981912) | New settlers get up to 1000 creation points, 40 perks and 20 passions. |
 | [More Prisoners](Mods/More_Prisoners) | [3681706523](https://steamcommunity.com/sharedfiles/filedetails/?id=3681706523) | Raiders surrender more readily; merchants trade more prisoners. |
@@ -120,4 +121,4 @@ Merging a pull request into `main` publishes a release automatically (`.github/w
 
 ## License
 
-Everything in this repository is released under the [MIT License](LICENSE): the tooling, the recipes, and the mods. The exceptions are images made from the game's own art, which stays Foxy Voxel's: the textures in `unity/Cold/Texture/` and the bundles built from them (recoloured game textures); the Cold build-menu icons in `recipes/Cold/Sprites/` (recoloured game icons) and the Cold preview (drawn with game textures); and the Mushroom Cropfield icon, preview, and `tools/art/assets/mushrooms_cutout.png` (the game's mushrooms, cut from an in-game screenshot, on the game's stockpile icon). Every built mod folder carries a copy as `LICENSE.txt`. Going Medieval and its game data remain the property of Foxy Voxel / Mythwright; see their [modding policy](https://foxyvoxel.io/2025/03/13/modding-guide-policy/) before publishing.
+Everything in this repository is released under the [MIT License](LICENSE): the tooling, the recipes, and the mods. The exceptions are images made from the game's own art, which stays Foxy Voxel's: the textures in `unity/Cold/Texture/` and the bundles built from them (recoloured game textures); the Cold build-menu icons in `recipes/Cold/Sprites/` (recoloured game icons); the Glass build-menu icons in `recipes/Glass/Sprites/` (drawn on the game's icon tile); the Cold preview (drawn with game textures); and the Mushroom Cropfield icon, preview, and `tools/art/assets/mushrooms_cutout.png` (the game's mushrooms, cut from an in-game screenshot, on the game's stockpile icon). Every built mod folder carries a copy as `LICENSE.txt`. Going Medieval and its game data remain the property of Foxy Voxel / Mythwright; see their [modding policy](https://foxyvoxel.io/2025/03/13/modding-guide-policy/) before publishing.

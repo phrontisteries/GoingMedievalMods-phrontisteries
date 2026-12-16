@@ -294,6 +294,39 @@ def cold_preview_art(size=400):
     return out
 
 
+def glass_preview_art(size=400):
+    """A tree growing underground: a pit with a glass wall shaft over the soil and a glass floor at ground level."""
+    k = 3; W = size * k
+    R = model3d._camera(-38, 30); scale = W * 0.15
+    cxy = ((R @ (0, 1.7, 0))[0], (R @ (0, 1.7, 0))[1])
+    scr = lambda pts: model3d.to_screen(pts, R, scale, cxy, W)
+    out = Image.new("RGBA", (W, W), (0, 0, 0, 0))
+
+    def solid(m):
+        out.alpha_composite(model3d.rasterize(m, W, ss=1, proj=(R, scale, cxy)))
+
+    def pane(pts, col, edge, width=4):
+        layer = Image.new("RGBA", (W, W), (0, 0, 0, 0)); d = ImageDraw.Draw(layer)
+        q = scr(pts); d.polygon(q, fill=col); d.line(q + q[:1], fill=edge, width=width, joint="curve"); out.alpha_composite(layer)
+
+    e, top = 1.5, 4.0
+    soil = model3d.Model(); soil.box((0, -0.35, 0), (3.6, 0.7, 3.6), (112, 84, 58), top=(124, 92, 60)); solid(soil)
+    side, side_d, hi = (168, 214, 176, 46), (130, 180, 160, 60), (226, 246, 230, 150)
+    pane([(-e, 0, -e), (e, 0, -e), (e, top, -e), (-e, top, -e)], side, hi); pane([(e, 0, -e), (e, 0, e), (e, top, e), (e, top, -e)], side, hi)
+    pane([(-e, 0, -e), (-e, 0, e), (-e, top, e), (-e, top, -e)], side, hi)
+    tree = model3d.Model(); tree.cylinder((0, 0, 0), 0.15, 1.0, (112, 78, 50), seg=10)
+    for y, r, h, c in ((0.7, 1.05, 1.25, (84, 146, 66)), (1.45, 0.82, 1.1, (96, 162, 72)), (2.15, 0.56, 1.05, (112, 180, 80))):
+        tree.cone((0, y, 0), r, h, c, seg=10)
+    solid(tree)
+    pane([(-e, 0, e), (e, 0, e), (e, top, e), (-e, top, e)], side_d, hi)
+    for i in range(3):                                                                     # glass floor: the skylight, 3x3
+        for j in range(3):
+            x, z = -e + i, -e + j
+            pane([(x, top, z), (x + 1, top, z), (x + 1, top, z + 1), (x, top, z + 1)], (143, 199, 232, 84), (190, 224, 244, 70), 2)
+    pane([(-e, top, -e), (e, top, -e), (e, top, e), (-e, top, e)], (0, 0, 0, 0), (196, 230, 248, 255), 7)
+    return out.resize((size, size), Image.LANCZOS)
+
+
 def combo(*fns):           # several icons side by side, as one 400x400 picture
     tiles = [f() for f in fns]
     out = Image.new("RGBA", (400, 400), (0, 0, 0, 0))
@@ -314,6 +347,8 @@ def hires(fn):
 
 
 PREVIEWS = {   # mod -> (title, lines, art, gradient top, gradient bottom)
+    "Glass": ("Glass", ["Glass Wall and Glass Floor: daylight passes through to the levels below.", "Each layer strengthens the light: trees and crops can grow underground.", "Materials: limestone and ash."],
+              glass_preview_art, (40, 92, 84), (12, 32, 34)),
     "Cold": ("Cold", ["Cold Shelf: actively cooled food storage, 10 piles.", "Cold Floors: every floor material, frost-patterned, in a dedicated build group.", "Lowest two temperature thresholds raised by 1°."],
              cold_preview_art, (36, 70, 104), (14, 26, 44)),
     "Fish_Farming": ("Fish Farming", ["3×3 fish farm producing trout, pike, and eel.", "Feed: dung, vegetables, animal feed, raw meat, or rotten food.", "Unlocked by the Barrel Making research."],
